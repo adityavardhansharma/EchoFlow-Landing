@@ -1,0 +1,57 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.huggingFace;
+const faqs = [
+  { question: 'Which Hugging Face files can EchoFlow run?', answer: 'Search lists LiteRT-LM (.litertlm) and MediaPipe (.task) bundles from the litert-community organisation. You can also import your own .task or .litertlm files. GGUF files for llama.cpp are import-only and need to be enabled first.' },
+  { question: 'Do I need a Hugging Face token?', answer: 'Only for gated models, such as Gemma. Create a read token in your Hugging Face account settings and save it in EchoFlow’s local model settings.' },
+  { question: 'Does it work offline?', answer: 'Once a model is downloaded it can generate responses without an API key or an internet connection.' },
+  { question: 'Is GGUF support stable?', answer: 'It is marked experimental in the app: off by default, CPU-only, and quality varies.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="On-device"
+  heading="Run a Hugging Face model on Android with EchoFlow"
+  lead="Search Hugging Face from the app, download a supported model, and chat with it on your phone."
+  related={[
+    { label: 'Local Models', href: '/local-models' },
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'Models', href: '/models' },
+    { label: 'Custom Endpoints', href: '/custom-endpoints' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    EchoFlow is a <strong>Hugging Face Android app</strong> for on-device inference. It supports <strong>LiteRT-LM Android</strong> models,
+    MediaPipe GenAI bundles and llama.cpp, so you can <strong>run a Hugging Face model on Android</strong> without a server or an API key.
+  </p>
+
+  <h2>Find and download models</h2>
+  <p>
+    The in-app search queries Hugging Face for text-generation models in the first-class mobile formats: <code>.litertlm</code> and MediaPipe <code>.task</code>, published by litert-community.
+    Pick a result, download it, and it appears in your model picker as an <strong>on-device LLM from Hugging Face</strong>.
+  </p>
+
+  <h2>Import your own files</h2>
+  <p>
+    Already have a <code>.task</code> or <code>.litertlm</code> file? Import it directly. For llama.cpp, enable <strong>Allow GGUF models</strong> in the local model settings and import a <code>.gguf</code> file.
+    GGUF is import-only, experimental and CPU-only, so expect slower, more variable results than the LiteRT formats.
+  </p>
+
+  <h2>Gated models and access tokens</h2>
+  <p>
+    A <strong>gated model on Android</strong>, such as Gemma, requires you to accept its licence on Hugging Face first.
+    Then create a read access token in your Hugging Face account and save it in EchoFlow’s Hugging Face token field. Only gated models need it.
+  </p>
+
+  <h2>Expect hardware limits</h2>
+  <p>
+    Model size, memory and chip all affect speed. Smaller quantised models run best on most phones. If you want something bigger, run it on a PC and use
+    <a href="/custom-endpoints">custom endpoints</a> instead. See <a href="/local-models">local models</a> for the wider picture.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

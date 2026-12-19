@@ -1,0 +1,53 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.vllm;
+const faqs = [
+  { question: 'What is the default vLLM port?', answer: 'The vLLM OpenAI-compatible server listens on port 8000 by default, so the base URL is usually http://YOUR_SERVER_IP:8000/v1.' },
+  { question: 'Can I require an API key?', answer: 'Yes. Start vLLM with the --api-key option and enter the same key in EchoFlow’s endpoint settings.' },
+  { question: 'Does the model name matter?', answer: 'Yes. Use the model name vLLM reports from its /v1/models endpoint, which is normally the model you passed when starting the server.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Provider"
+  heading="vLLM Android client: chat with your self-hosted server"
+  lead="Connect EchoFlow to vLLM’s OpenAI-compatible API and use your own GPU server from your phone."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Providers', path: '/providers' }]}
+  related={[
+    { label: 'Custom Endpoints', href: '/custom-endpoints' },
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'Local Models', href: '/local-models' },
+    { label: 'LM Studio', href: '/providers/lm-studio' },
+    { label: 'Models', href: '/models' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    vLLM serves open models over an OpenAI-compatible API, which makes EchoFlow a straightforward <strong>vLLM Android client</strong>
+    and a lightweight <strong>vLLM chat UI</strong>. It suits a <strong>self-hosted LLM client Android</strong> setup where inference runs on a workstation or server and the phone only sends and receives text.
+  </p>
+
+  <h2>Set up</h2>
+  <ol>
+    <li>Start vLLM with a model, for example <code>vllm serve your-model --host 0.0.0.0 --port 8000 --api-key YOUR_KEY</code>.</li>
+    <li>Check from another machine that <code>http://SERVER_IP:8000/v1/models</code> responds.</li>
+    <li>In EchoFlow open <strong>Settings → Echo Labs → Custom API Endpoint</strong> and choose the OpenAI-compatible provider.</li>
+    <li>Enter the base URL <code>http://SERVER_IP:8000/v1</code> and your API key, then fetch models or type the model name.</li>
+  </ol>
+
+  <h2>Keep it private</h2>
+  <p>
+    Binding to <code>0.0.0.0</code> exposes the server to every network the host is on. Use <code>--api-key</code>, firewall the port to your subnet,
+    and prefer a VPN or a TLS reverse proxy if you connect from outside your home or office. Never publish an unauthenticated inference port.
+    Read more in <a href="/custom-endpoints">custom endpoints</a>.
+  </p>
+  <p>
+    Because vLLM is a <strong>vLLM mobile app</strong> back end, not a hosted service, EchoFlow has no backend in between: requests go from your phone to your server.
+    Flags and defaults vary by vLLM version, so confirm them in its docs. Not affiliated with the vLLM project.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

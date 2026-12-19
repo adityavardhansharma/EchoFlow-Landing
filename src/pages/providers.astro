@@ -2,10 +2,11 @@
 import ContentLayout from '../layouts/ContentLayout.astro';
 import FAQ from '../components/FAQ.astro';
 import { pages, faqJsonLd } from '../lib/seo';
+import { providerLinks } from '../lib/navigation';
 
 const seo = pages.providers;
 const faqs = [
-  { question: 'Is there an AI app where I can use my own API key?', answer: 'Yes. EchoFlow is a bring your own API key (BYOK) AI app for Android. Connect OpenRouter, OpenAI, Anthropic, Google Gemini, DeepSeek, or any OpenAI-compatible endpoint.' },
+  { question: 'Is there an AI app where I can use my own API key?', answer: 'Yes. EchoFlow is a bring your own API key (BYOK) AI app for Android. Connect OpenRouter, OpenAI, Anthropic, Google Gemini, xAI, Cerebras, Sarvam, Groq, Mistral and more, or any OpenAI-compatible endpoint.' },
   { question: 'How can I avoid paying for several separate AI subscriptions?', answer: 'Use one BYOK app with pay-as-you-go API billing. EchoFlow lets you access multiple providers through one interface—you pay providers per use instead of stacking monthly plans.' },
   { question: 'Does EchoFlow support custom AI endpoints?', answer: 'Yes. Add OpenAI-compatible base URLs for self-hosted servers, Ollama, LM Studio, and other providers. See our custom endpoints guide.' },
 ];
@@ -14,7 +15,7 @@ const faqs = [
   seo={seo}
   kicker="Bring your own API key"
   heading="BYOK AI app — use your own API key on Android"
-  lead="Connect OpenAI, Claude, Gemini, DeepSeek and custom endpoints. Pay-as-you-go pricing with no EchoFlow subscription."
+  lead="Connect OpenAI, Claude, Gemini, Grok, Cerebras, Sarvam and custom endpoints. Pay-as-you-go pricing with no EchoFlow subscription."
   related={[
     { label: 'OpenRouter', href: '/openrouter' },
     { label: 'Custom Endpoints', href: '/custom-endpoints' },
@@ -34,8 +35,19 @@ const faqs = [
     <li><strong>OpenAI</strong> — use OpenAI API on Android for GPT models</li>
     <li><strong>Anthropic Claude</strong> — use Claude API on Android directly or via OpenRouter</li>
     <li><strong>Google Gemini</strong> — use Gemini API on Android with your Google AI key</li>
-    <li><strong>DeepSeek</strong> — use DeepSeek API on Android for cost-effective reasoning</li>
+    <li><strong>xAI Grok</strong> — <a href="/providers/xai-grok">use Grok on Android</a> with your xAI key</li>
+    <li><strong>Cerebras</strong> — <a href="/providers/cerebras">very fast inference</a> on Cerebras-hosted models</li>
+    <li><strong>Sarvam AI</strong> — <a href="/providers/sarvam">Indian-language models</a> with your Sarvam key</li>
+    <li><strong>Groq, Together, Mistral, Cloudflare and Vercel</strong> — more direct provider keys for speed, open-weight models and price</li>
+    <li><strong>DeepSeek</strong> — DeepSeek models through <a href="/openrouter">OpenRouter</a> for cost-effective reasoning</li>
     <li><strong>Custom endpoints</strong> — <a href="/custom-endpoints">OpenAI-compatible Android client</a> for self-hosted and LAN servers</li>
+  </ul>
+
+  <h2>Provider setup pages</h2>
+  <ul class="link-grid">
+    {providerLinks.map((link) => (
+      <li><a href={link.href}>{link.label}</a></li>
+    ))}
   </ul>
 
   <img class="feature-shot" src="/brand/shot-settings.jpg" alt="EchoFlow API key and provider settings on Android" width="800" height="520" loading="lazy" />

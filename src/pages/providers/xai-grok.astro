@@ -1,0 +1,56 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.providerXai;
+const faqs = [
+  { question: 'Do I need an xAI API key?', answer: 'Yes. EchoFlow is a bring-your-own-key client, so you add your own xAI API key and usage is billed by xAI to your account. EchoFlow has no backend of its own.' },
+  { question: 'Does EchoFlow fetch the Grok model list?', answer: 'EchoFlow can fetch the model list from xAI using your key, and you can also type a model ID by hand if xAI releases something new. Attachment and tool support depend on the model you pick.' },
+  { question: 'Where is my key stored?', answer: 'On your device. Requests go from your phone straight to xAI’s API.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Provider"
+  heading="Grok API Android app: use xAI with your own key"
+  lead="Chat with Grok models on Android using your own xAI API key, alongside GPT, Claude and Gemini in one open-source app."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Providers', path: '/providers' }]}
+  related={[
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'Cerebras', href: '/providers/cerebras' },
+    { label: 'Models', href: '/models' },
+    { label: 'Custom Endpoints', href: '/custom-endpoints' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    EchoFlow is a <strong>Grok API Android app</strong> in the sense that matters: it is an
+    <strong>xAI API client</strong> that talks directly to <code>api.x.ai</code> with a key you supply.
+    If you want to <strong>use Grok with an API key</strong> rather than a subscription, this is a
+    simple way to do it, and a handy <strong>Grok alternative app</strong> if you also want other vendors in the same place.
+  </p>
+
+  <h2>Set up xAI in EchoFlow</h2>
+  <ol>
+    <li>Create an API key in your xAI account console.</li>
+    <li>In EchoFlow open <strong>Settings → Custom</strong> and turn on <strong>Direct Cloud APIs</strong>.</li>
+    <li>Open the <strong>xAI</strong> brand page, paste the key and enable it.</li>
+    <li>Fetch the model list, or enter a model ID manually, then choose which models appear in the chat model picker.</li>
+  </ol>
+
+  <h2>Why <strong>Grok BYOK</strong>?</h2>
+  <p>
+    With <strong>Grok BYOK</strong> you pay xAI directly for what you use, and your chat history stays in local storage on the phone.
+    You can switch between Grok and other providers mid-project without moving data between apps.
+    See <a href="/providers">all providers</a> for the full list, or <a href="/custom-endpoints">custom endpoints</a> if you run your own server.
+  </p>
+
+  <h2>Good to know</h2>
+  <p>
+    Features such as attachments and tools depend on the provider and the model you select, so check the model before relying on them.
+    Not affiliated with xAI; Grok is a trademark of its owner.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

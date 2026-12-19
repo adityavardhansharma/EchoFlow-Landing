@@ -1,0 +1,74 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.guideIntelligentUi;
+const faqs = [
+  { question: 'Is Intelligent UI on by default?', answer: 'No. It is Off by default, so replies stay as text until you choose Balanced or Immersive. Even when Off, you can ask for UI in a prompt or tap "Make interactive" on a reply.' },
+  { question: 'Does it work with on-device models?', answer: 'No. Live UI works with cloud models. On-device models do not get interactive blocks, though blocks already in a chat still render.' },
+  { question: 'Can I change the level for one chat?', answer: 'Yes. Each chat can have its own level from the + menu in the composer.' },
+  { question: 'Is it safe?', answer: 'Blocks only act inside the block. Anything that leaves the app, such as opening a link or adding a calendar event, always asks you first.' },
+];
+const steps = [
+  { name: 'Open the setting', text: 'Go to Settings → Echo Labs → Intelligent UI.' },
+  { name: 'Pick a level', text: 'Choose Balanced to add interactive UI when it clearly helps, or Immersive to lean into rich, interactive answers. Off keeps replies as text.' },
+  { name: 'Use a cloud model', text: 'Select a cloud chat model. If you want to tune what a model is trusted to build, open the model in Settings → Models and set Live UI capability (Automatic by default).' },
+  { name: 'Ask for something interactive', text: 'Try a prompt such as "Make a mortgage calculator with sliders" or "Build a packing checklist I can tick off". The reply renders as a live widget in chat.' },
+  { name: 'Keep or pin it', text: 'Kept blocks appear in the Made for you library on the Intelligent UI page, where the widget button pins one as a widget.' },
+];
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to turn on and use Intelligent UI in EchoFlow',
+  step: steps.map((s) => ({ '@type': 'HowToStep', name: s.name, text: s.text })),
+};
+---
+<ContentLayout
+  seo={seo}
+  kicker="Guide"
+  heading="How to get interactive AI answers with Intelligent UI"
+  lead="Let a model reply with calculators, charts and checklists you can touch, right inside the chat."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }]}
+  related={[
+    { label: 'Intelligent UI', href: '/intelligent-ui' },
+    { label: 'Home-screen widgets', href: '/home-screen-widgets' },
+    { label: 'Providers', href: '/providers' },
+  ]}
+  jsonLd={[faqJsonLd(faqs), howTo]}
+>
+  <p>
+    <strong>Intelligent UI</strong> (powered by Echo UI) lets a model put native, interactive
+    components in its reply: cards, sliders, charts, tables and checklists. You can drag, tap and
+    type in them, and they remember what you did.
+  </p>
+
+  <h2>Steps</h2>
+  <ol>
+    {steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}
+  </ol>
+
+  <h2>Off, Balanced and Immersive</h2>
+  <ul>
+    <li><strong>Off</strong> (default): replies stay as text.</li>
+    <li><strong>Balanced:</strong> adds interactive UI when it clearly helps.</li>
+    <li><strong>Immersive:</strong> leans into rich, interactive answers.</li>
+  </ul>
+
+  <h2>Which models qualify</h2>
+  <p>
+    Each model has a capability tier from Off through Display, Interactive, Agentic and Extreme.
+    Flagship and mid-size cloud models with tool use default to Interactive, small cloud models to
+    Display, and on-device models to Off. Unknown models are placed by their context length and
+    tool support. You can override the tier per model.
+  </p>
+
+  <h2>Prompts that work well</h2>
+  <ul>
+    <li>"A loan calculator where I can drag the rate and term."</li>
+    <li>"A chart comparing these three options, with a table underneath."</li>
+    <li>"A quiz on this topic, one question at a time."</li>
+  </ul>
+
+  <FAQ items={faqs} />
+</ContentLayout>

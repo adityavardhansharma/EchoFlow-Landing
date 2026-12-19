@@ -1,0 +1,62 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.dictation;
+const faqs = [
+  { question: 'Which permissions does system-wide dictation need?', answer: 'It needs the Android accessibility/input permission the app requests, plus microphone access, and a floating button is drawn over other apps. You enable it under Settings → Echo Labs → System-wide dictation.' },
+  { question: 'Does it use my chat model?', answer: 'No. Dictation uses its own speech-to-text provider and model, configured separately from the model you chat with, and it uses that provider\'s API key.' },
+  { question: 'Is it free?', answer: 'EchoFlow is free and open source, but cloud speech-to-text is billed by the provider you choose. The picker shows an approximate hourly price per model, so you can compare before you pick.' },
+  { question: 'Why is it labelled beta?', answer: 'It works across the whole device and depends on Android permissions and how other apps expose their text fields, so behaviour can vary between apps and Android versions.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Beta · Echo Labs"
+  heading="AI dictation for Android: speak into any app"
+  lead="System-wide dictation lets you talk and have the text land in the app you are already using, with a speech-to-text model you choose."
+  related={[
+    { label: 'Models', href: '/models' },
+    { label: 'Providers & API keys', href: '/providers' },
+    { label: 'Privacy', href: '/privacy' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    EchoFlow already supports dictating into its own chat composer. <strong>System-wide dictation</strong>
+    extends that to other Android apps, which makes it a flexible <strong>voice typing AI keyboard
+    alternative</strong>: keep the keyboard you like and add a floating button that records, transcribes and
+    inserts the text. It is a beta feature in Echo Labs, so expect rough edges.
+  </p>
+
+  <h2>Pick your own speech-to-text model</h2>
+  <p>
+    Dictation is independent of your chat model. EchoFlow's picker lists curated transcription models from
+    providers including Microsoft AI, Google, Mistral, OpenAI, ElevenLabs, xAI, Meta, Cohere, NVIDIA, Deepgram
+    and Sarvam, each with an approximate hourly price and a short note on what it is good at, such as custom
+    vocabulary or Indian-language support. That choice makes it practical for
+    <strong>speech to text in any app on Android</strong> in the language and accuracy you need. There is also an
+    on-device mode alongside the cloud option.
+  </p>
+
+  <h2>Setting it up</h2>
+  <ol>
+    <li>Open <strong>Settings → Echo Labs → System-wide dictation</strong> and switch it on.</li>
+    <li>Grant the accessibility/input permission Android asks for, and allow the microphone and overlay.</li>
+    <li>Choose a speech-to-text provider and model and add its API key.</li>
+    <li>Tap a text field in another app, then use the floating button to start and stop recording.</li>
+  </ol>
+
+  <h2>Permissions, cost and privacy</h2>
+  <p>
+    An accessibility service is a powerful Android permission, so only enable it if you are comfortable with
+    that; the EchoFlow code is open source for you to inspect. The service is built to read only what it needs to
+    place the button and insert text, and its performance has been audited to avoid slowing the screen. With a
+    cloud model, your recorded audio goes to that provider and is billed on your key, so check its retention
+    policy. On-device mode keeps audio on the phone. See the <a href="/privacy">privacy page</a> and
+    <a href="/providers">provider setup</a> for more.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

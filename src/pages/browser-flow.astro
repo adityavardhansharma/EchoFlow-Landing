@@ -1,0 +1,68 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.browserFlow;
+const faqs = [
+  { question: 'What does Browser Flow need to run?', answer: 'Browser Flow is a beta feature you switch on in settings, and it runs on a Firecrawl browser session, so you need your own Firecrawl API key. Firecrawl usage is billed by Firecrawl, not by EchoFlow.' },
+  { question: 'Can the AI buy things or send messages for me?', answer: 'Not on its own. EchoFlow instructs the browser agent never to complete payments, checkout or account changes, and to stop at logins, CAPTCHAs and one-time codes. If you ask it to write a message, it drafts the text so you can approve it before anything is sent.' },
+  { question: 'Does Browser Flow remember my logins?', answer: 'No. Sessions are deliberately temporary: EchoFlow does not ask Firecrawl to keep a profile, so cookies and login state are not saved between sessions.' },
+  { question: 'Is Browser Flow the same as web search?', answer: 'No. Web search fetches results for a reply. Browser Flow opens a real page and interacts with it, which is slower and costs more but can handle pages that need clicking or scrolling.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Beta · Browser agent"
+  heading="An AI browser agent for Android: let chat browse the web"
+  lead="Browser Flow gives your chat a live remote browser. Watch the model navigate and interact with a page, and stay in control of anything sensitive."
+  related={[
+    { label: 'Free web search', href: '/free-web-search' },
+    { label: 'Data Agent', href: '/data-agent' },
+    { label: 'Deep Research', href: '/deep-research' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Some tasks need more than search results: opening a site, clicking through a listing, reading what is
+    actually on the page. Browser Flow is EchoFlow's <strong>AI browser agent for Android</strong>. You steer a
+    real website with chat messages, and the model carries out the steps in a live remote browser you can watch
+    from the app. It is an <strong>AI that browses the web</strong> for you without putting a browser engine on
+    your phone.
+  </p>
+
+  <h2>How it works</h2>
+  <p>
+    Browser Flow is a beta opt-in under the app's settings. When you enable it, EchoFlow opens a session through
+    Firecrawl's interactive browser and sends your instructions to it, so you bring your own Firecrawl key. Each
+    instruction continues from the current page, which makes this a practical
+    <strong>AI browser assistant</strong> for multi-step jobs such as comparing items on a store page or finding
+    a detail buried in a site's navigation. When you finish, EchoFlow asks for a closing summary of what was
+    found and shuts the session down.
+  </p>
+
+  <h2>Guardrails and confirmation</h2>
+  <p>
+    A browser that acts for you needs limits, so EchoFlow adds a safety brief to every instruction. The agent is
+    told never to complete payments, place orders, transfer money or change or delete account settings; to stop
+    and say so at logins, CAPTCHAs, one-time codes and paywalls rather than trying to get around them; and not to
+    save credentials. If you ask it to send a message, it composes the text first and returns it so you can
+    approve it, and only then is it submitted. The README also describes confirmation prompts before sensitive
+    actions such as entering a new domain.
+  </p>
+  <div class="callout">
+    These are instructions given to an AI model, not a technical guarantee. Treat it like a capable assistant
+    you are supervising: watch the live view, and do payments and logins yourself.
+  </div>
+
+  <h2>Privacy and cost</h2>
+  <p>
+    Pages are loaded on Firecrawl's infrastructure, and your prompts and what the browser sees pass through
+    that service as well as your chosen model's provider. Sessions are ephemeral and no login profile is kept.
+    Costs come from your Firecrawl plan plus your model provider, so check both before long sessions. For quick
+    lookups, <a href="/web-search">web search</a> is cheaper; for pulling repeated fields, see the
+    <a href="/data-agent">Data Agent</a>.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>
