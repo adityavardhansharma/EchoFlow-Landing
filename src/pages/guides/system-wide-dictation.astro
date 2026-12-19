@@ -1,0 +1,64 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.guideDictation;
+const faqs = [
+  { question: 'Why does it need an accessibility permission?', answer: 'System-wide dictation works across other apps, so it relies on Android permissions, including an accessibility service, to see where you are typing and insert text. That is also why it is labelled beta.' },
+  { question: 'Does it use my chat model?', answer: 'No. It uses the dictation provider and model you configure, independently of the chat model.' },
+  { question: 'Does it work offline?', answer: 'System-wide dictation is cloud-backed, so it needs the selected provider and its API key. On-device transcription is a separate preview option for in-app dictation.' },
+  { question: 'Can it learn my names and jargon?', answer: 'Yes. EchoFlow has a custom vocabulary list that applies to both in-app and system-wide dictation.' },
+];
+const steps = [
+  { name: 'Choose a dictation model', text: 'Open Settings → Dictation and pick the model that transcribes your voice. Cloud models need a key, either through OpenRouter or a provider key saved under Custom models.' },
+  { name: 'Turn on the setting', text: 'Go to Settings → Echo Labs → System-wide dictation and switch it on.' },
+  { name: 'Grant the permissions', text: 'EchoFlow walks you through them in turn: microphone, display over other apps, the accessibility service and notifications.' },
+  { name: 'Dictate', text: 'Tap into a text field in any app. A dictation bubble appears; tap it to record, then tap again to transcribe and insert the text.' },
+];
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to enable system-wide dictation in EchoFlow on Android',
+  step: steps.map((s) => ({ '@type': 'HowToStep', name: s.name, text: s.text })),
+};
+---
+<ContentLayout
+  seo={seo}
+  kicker="Guide"
+  heading="How to dictate into any app on Android"
+  lead="Enable EchoFlow system-wide dictation (beta) and speak into any text field on your phone."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }]}
+  related={[
+    { label: 'Dictation', href: '/dictation' },
+    { label: 'Voice mode', href: '/voice-mode' },
+    { label: 'Providers', href: '/providers' },
+  ]}
+  jsonLd={[faqJsonLd(faqs), howTo]}
+>
+  <p>
+    <strong>System-wide dictation</strong> lets you speak into other Android apps, not only EchoFlow.
+    It is currently <strong>beta</strong> because it operates across the device and depends on
+    Android permissions.
+  </p>
+
+  <h2>Steps</h2>
+  <ol>
+    {steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}
+  </ol>
+
+  <h2>Provider choice and cost</h2>
+  <p>
+    The Dictation page lists models with a cost indicator and marks the recommended one as Best.
+    Prices are per hour of audio, and some models run on your own Gemini, ElevenLabs, Mistral,
+    Sarvam or Deepgram key. With an ElevenLabs key, Scribe v2 also offers always-on clean-up that drops filler words and false starts.
+  </p>
+
+  <h2>If the switch will not turn on</h2>
+  <p>
+    The setting needs the selected cloud provider's API key and completed permission setup. Return to
+    Settings → Echo Labs → System-wide dictation and run through the permissions again.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

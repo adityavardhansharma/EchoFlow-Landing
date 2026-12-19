@@ -1,0 +1,62 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.dataAgent;
+const faqs = [
+  { question: 'What is the Data Agent?', answer: 'It is an opt-in EchoFlow mode that extracts structured data, such as prices, specifications or contacts, from web pages and files and returns it as consistent fields rather than a paragraph.' },
+  { question: 'What do I need to use it?', answer: 'The Data Agent runs on Firecrawl, so you need your own Firecrawl API key and the mode switched on in settings. It is off by default, and Firecrawl bills for the credits it uses.' },
+  { question: 'Can it replace a custom scraper?', answer: 'For one-off jobs, often yes. It is an AI agent, so results can vary and should be checked, and it is not a substitute for a tested pipeline when you need exact, repeatable output.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Extraction"
+  heading="AI data extraction app: structured answers from pages and files"
+  lead="Ask for prices, specs or contacts and get consistent fields back, not another wall of text."
+  related={[
+    { label: 'Browser Flow', href: '/browser-flow' },
+    { label: 'Deep Research', href: '/deep-research' },
+    { label: 'Documents', href: '/documents' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Chat is great for explanations, but awkward when you want a list of forty products with the same five
+    details each. The EchoFlow Data Agent is built as an <strong>AI data extraction app</strong> mode for exactly
+    that: it looks across the web, pulls out repeated fields such as prices, specifications or contact details,
+    and returns them as structured results.
+  </p>
+
+  <h2>How structured results work</h2>
+  <p>
+    When you run the Data Agent, EchoFlow asks for the result as a list of items with consistent fields and
+    short, readable field names, so the answer is easy to scan and copy. That makes it a handy way to
+    <strong>extract data from a website with AI</strong> without writing selectors, and a lightweight
+    <strong>AI web scraper app</strong> for jobs you only need once. Like Deep Research, it can run in the
+    background and notify you when it finishes, so you can leave the app while it works.
+  </p>
+
+  <h2>What it runs on</h2>
+  <p>
+    The Data Agent is a separate, opt-in mode that is off by default. It uses Firecrawl's agent, so you supply
+    your own Firecrawl key and pay Firecrawl for the credits used. EchoFlow caps the Firecrawl credits a run may use
+    so a broad request does not grow unchecked. EchoCrawl, the keyless search, is for ordinary chat and is not
+    used here.
+  </p>
+
+  <h2>Files and tables</h2>
+  <p>
+    For documents you already have, <a href="/documents">chat with PDFs and spreadsheets</a> directly: attach
+    the file and ask for a table. That is the better route for <strong>structured data from PDF AI</strong>
+    questions, because the content stays with the model and provider you chose. Use the Data Agent when the
+    data lives on the web.
+  </p>
+  <div class="callout">
+    Extraction is done by an AI model, so spot-check numbers before relying on them, and respect the terms of
+    sites you collect data from.
+  </div>
+
+  <FAQ items={faqs} />
+</ContentLayout>

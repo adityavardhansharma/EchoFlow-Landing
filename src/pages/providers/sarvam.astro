@@ -1,0 +1,54 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.providerSarvam;
+const faqs = [
+  { question: 'Does Sarvam work for chat and dictation?', answer: 'Yes. With a Sarvam key saved, EchoFlow can use Sarvam chat models and also offers Sarvam’s Saaras v4 speech-to-text model for dictation.' },
+  { question: 'Which languages does dictation support?', answer: 'EchoFlow describes Saaras v4 as covering 22 Indian languages and English, with automatic language detection.' },
+  { question: 'Do I need my own Sarvam key?', answer: 'Yes. Usage is billed by Sarvam to your account, and EchoFlow has no backend of its own.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Provider"
+  heading="Sarvam AI app for Android: chat and dictation with your key"
+  lead="Use Sarvam models in EchoFlow with your own API key, for Indian-language chat and speech-to-text."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Providers', path: '/providers' }]}
+  related={[
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'Cerebras', href: '/providers/cerebras' },
+    { label: 'Models', href: '/models' },
+    { label: 'Custom Endpoints', href: '/custom-endpoints' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    EchoFlow works as a <strong>Sarvam AI app</strong> and <strong>Sarvam API Android</strong> client in two ways:
+    as a chat provider and as a speech-to-text option. It is a practical <strong>Indian language AI chat app</strong>
+    that also lets you switch to GPT, Claude or Gemini whenever you like.
+  </p>
+
+  <h2>Chat with Sarvam models</h2>
+  <p>
+    Enable <strong>Direct Cloud APIs</strong> under <strong>Settings → Custom</strong>, open <strong>Sarvam</strong>, paste your key and choose models.
+    EchoFlow ships with a built-in list of Sarvam chat models, including <code>sarvam-105b</code>, which is selected by default.
+    Some models accept images; others are text only, so check before attaching files.
+  </p>
+
+  <h2>Dictate in Indian languages</h2>
+  <p>
+    With the same key, <strong>Saaras v4</strong> appears as a dictation model. It transcribes 22 Indian languages and English with automatic language detection,
+    which makes it useful as a <strong>Hindi AI chatbot</strong> companion when you would rather speak than type.
+    Long recordings are split into short chunks to fit Sarvam’s request limit.
+  </p>
+
+  <h2>Privacy and cost</h2>
+  <p>
+    Your key stays on your device and requests go straight to Sarvam. You pay Sarvam for usage; check their current pricing.
+    See <a href="/providers">all providers</a> or <a href="/custom-endpoints">custom endpoints</a>. Not affiliated with Sarvam AI.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

@@ -1,0 +1,66 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.projects;
+const faqs = [
+  { question: 'What is a Project in EchoFlow?', answer: 'A durable workspace for one subject or task. It can hold multiple related chats, shared project instructions and uploaded documents and files.' },
+  { question: 'Can I give a project its own instructions?', answer: 'Yes. A project can carry shared instructions, so every chat in that project starts from the same guidance.' },
+  { question: 'Can I upload files to a project?', answer: 'Yes. Project files are extracted so they can be read, searched and brought into a conversation, and scanned documents are handled by EchoOCR. See the Documents page for details.' },
+  { question: 'Is it like ChatGPT Projects?', answer: 'The idea is similar: group chats, instructions and files by subject. EchoFlow lets you use any model from your own providers inside a project.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Workspaces"
+  heading="AI projects app for Android: one workspace per subject"
+  lead="Keep related chats, instructions and files together so every conversation starts with the right context."
+  related={[
+    { label: 'Documents', href: '/documents' },
+    { label: 'Artifacts', href: '/artifacts' },
+    { label: 'Models', href: '/models' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    A long list of unrelated chats gets hard to manage. EchoFlow's Projects turn it into an
+    <strong>AI workspace app</strong>: one place per subject, such as a thesis, a renovation, a
+    client or a codebase. It is how to <strong>organise AI chats</strong> without losing context.
+  </p>
+
+  <h2>What goes in a project</h2>
+  <ul>
+    <li><strong>Multiple related chats</strong> that you can return to over days or weeks</li>
+    <li><strong>Shared instructions</strong>, so you do not repeat who you are or how you want answers</li>
+    <li><strong>Uploaded documents and files</strong> that the model can draw on</li>
+    <li>A focused home for continuing the work</li>
+  </ul>
+
+  <h2>Custom instructions per project</h2>
+  <p>
+    Writing the same preamble into every chat is tedious. With <strong>AI custom instructions per
+    project</strong> you write it once. A research project can ask for cited, cautious answers
+    while a writing project asks for a particular tone, and neither leaks into the other.
+  </p>
+
+  <h2>Files that work with any model</h2>
+  <p>
+    Project files go through EchoFlow's <a href="/documents">document extraction</a>, including
+    EchoOCR for scanned or image-based pages, so their content can be read, searched and brought
+    into a conversation. Because EchoFlow is a multi-model app, you can ask a fast model for a
+    quick check and a stronger one for analysis, in the same project. Pair it with
+    <a href="/artifacts">Artifacts</a> to turn results into reports you can revise.
+  </p>
+  <p>
+    If you are looking for a <strong>ChatGPT Projects alternative</strong>, the difference is
+    choice: your keys, your providers, your models.
+  </p>
+
+  <div class="callout">
+    <strong>Costs.</strong> Model usage is billed by your own
+    providers, and larger files in context can mean more tokens.
+  </div>
+
+  <FAQ items={faqs} />
+</ContentLayout>
