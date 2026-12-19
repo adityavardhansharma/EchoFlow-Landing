@@ -1,0 +1,99 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.bestOpenrouterClients;
+const faqs = [
+  { question: 'Do I need an app to use OpenRouter on Android?', answer: 'No. OpenRouter has a web chat you can open in a mobile browser. A dedicated client mainly adds a native interface, local history and phone-specific features.' },
+  { question: 'Are these apps official?', answer: 'EchoFlow and the other third-party apps listed are independent and not affiliated with OpenRouter.' },
+  { question: 'Which option is best?', answer: 'It depends on what you value: the web chat for zero install, a minimal app for simplicity, a self-hosted UI for shared servers, or EchoFlow for the broadest set of mobile features.' },
+];
+const options = [
+  { name: 'OpenRouter web chat', description: "OpenRouter's own browser chat, usable from a phone with your OpenRouter account.", url: 'https://openrouter.ai/chat' },
+  { name: 'EchoFlow', description: 'Open-source Android client with bring-your-own-key access to OpenRouter and other providers.', url: 'https://echoflow.adityavs.space/openrouter' },
+  { name: 'Aiyo', description: 'Open-source Android chat app for OpenRouter keys.', url: 'https://github.com/beradeep/aiyo' },
+  { name: 'Conduit', description: 'Open-source mobile client for Open WebUI, LibreChat and direct endpoints including OpenRouter.', url: 'https://github.com/cogwheel0/conduit' },
+  { name: 'Open WebUI or LibreChat in a mobile browser', description: 'Self-hosted web interfaces that can connect to OpenRouter.', url: 'https://openwebui.com' },
+];
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Best OpenRouter clients for Android',
+  itemListElement: options.map((o, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: o.name,
+    description: o.description,
+    url: o.url,
+  })),
+};
+---
+<ContentLayout
+  seo={seo}
+  kicker="Comparison"
+  heading="Best OpenRouter client for Android: an honest comparison"
+  lead="Native apps, web chat and self-hosted UIs compared fairly, including where EchoFlow fits and where others are the better pick."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Alternatives', path: '/alternatives' }]}
+  related={[
+    { label: 'OpenRouter on Android', href: '/openrouter' },
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'All alternatives', href: '/alternatives' },
+  ]}
+  jsonLd={[faqJsonLd(faqs), itemList]}
+>
+  <p>
+    OpenRouter gives you one API for many models, but it is not an app. The
+    <strong>best OpenRouter client for Android</strong> depends on whether you want zero install,
+    a simple chat screen, or a full toolkit. Features change often, so check each project before you
+    commit. EchoFlow is our own app, so weigh our view accordingly.
+  </p>
+
+  <h2>The options</h2>
+
+  <h3>OpenRouter web chat</h3>
+  <p>
+    OpenRouter's own browser chat needs no install and works with your OpenRouter account. It is the
+    easiest way to try models, though it is a website rather than a native app.
+  </p>
+
+  <h3>Aiyo</h3>
+  <p>
+    An open-source Android app that chats with models through your OpenRouter key. It aims to be
+    simple and lightweight, with reasoning, web search and chat history listed in its README. A good
+    choice if you want a small, focused client.
+  </p>
+
+  <h3>Conduit</h3>
+  <p>
+    An open-source mobile client built for Open WebUI and LibreChat servers, which can also talk
+    directly to OpenRouter and other OpenAI-compatible endpoints. It is strongest if you already run a
+    server and want a native front end for it.
+  </p>
+
+  <h3>Open WebUI or LibreChat in a browser</h3>
+  <p>
+    Self-hosted web interfaces that support OpenRouter. They suit teams or people who want one
+    shared, server-side setup, at the cost of running and securing a server and using a browser on
+    your phone.
+  </p>
+
+  <h3>EchoFlow</h3>
+  <p>
+    A free, open-source Android app with <strong>bring your own key</strong> access to OpenRouter and
+    other providers, local chat storage and no EchoFlow account. It adds features beyond basic chat:
+    <a href="/deep-research">Deep Research</a>, <a href="/web-search">web search</a>,
+    <a href="/voice-mode">voice mode</a>, documents and images. It is not an official OpenRouter
+    app, and a minimal client may suit you better if you only want a simple chat screen.
+  </p>
+
+  <h2>How to choose</h2>
+  <ul>
+    <li><strong>Just trying models:</strong> the OpenRouter web chat.</li>
+    <li><strong>Minimal native app:</strong> Aiyo.</li>
+    <li><strong>Already self-hosting:</strong> Conduit or a browser UI.</li>
+    <li><strong>Research, voice and tools on a phone:</strong> EchoFlow.</li>
+  </ul>
+
+  <FAQ items={faqs} />
+</ContentLayout>

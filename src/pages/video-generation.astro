@@ -1,0 +1,59 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.videoGeneration;
+const faqs = [
+  { question: 'Can I generate video on my phone without internet?', answer: 'No. Video generation goes through OpenRouter only; there is no on-device route, because clips need powerful server GPUs.' },
+  { question: 'How long does a clip take?', answer: 'Video runs as an asynchronous job and typically takes from around half a minute to several minutes, depending on the model. EchoFlow keeps checking and can resume a job if the app was closed.' },
+  { question: 'What does it cost?', answer: 'You pay OpenRouter for each clip on your own key. Pricing and available resolutions vary by model, and EchoFlow shows per-option pricing where the model provides it.' },
+  { question: 'Can I choose the clip length?', answer: 'EchoFlow does not send a duration. Models publish their own supported lengths, so length is the model\'s decision rather than a setting.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Imagine"
+  heading="AI video generator for Android: text to video with your own key"
+  lead="Describe a clip, choose a supported model and aspect ratio, and get the video back in the app."
+  related={[
+    { label: 'Image generation', href: '/imagine' },
+    { label: 'OpenRouter on Android', href: '/openrouter' },
+    { label: 'Providers & API keys', href: '/providers' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    EchoFlow Imagine handles image and video in one place, so it works as an <strong>AI video generator for
+    Android</strong> as well as a picture maker. Switch the medium to video, write a prompt and send. It is a
+    <strong>text to video app</strong> without a subscription, because you use your own OpenRouter key.
+  </p>
+
+  <h2>Models and framing</h2>
+  <p>
+    Video requests go to <strong>OpenRouter video generation</strong>, so the models on offer are whatever
+    OpenRouter lists, with Veo and Sora among the families the app's documentation mentions. Each model declares
+    which aspect ratios and resolutions it supports. EchoFlow checks your choice against that and disables
+    unsupported options, because an out-of-range value would be rejected rather than quietly adjusted. Image to
+    video is supported: switching from Image to Video can carry your last image over as the first frame.
+  </p>
+
+  <h2>Rendering takes time</h2>
+  <p>
+    A clip is a background job on OpenRouter's side, not an instant reply. EchoFlow saves the job before it
+    starts, polls until it finishes, downloads the MP4 and shows it in the conversation. If the app is killed
+    mid-render it picks the job up again on launch, and you can get a notification when a clip is ready. Deleting
+    a chat stops its renders.
+  </p>
+
+  <h2>Cost and BYOK</h2>
+  <p>
+    This is <strong>BYOK video generation</strong>: charges go to your OpenRouter account and depend on the
+    model, resolution and whether audio is included. Resolution is the setting most likely to raise a bill, so
+    EchoFlow shows pricing next to each option when available. Set a limit with your provider if you want a hard
+    ceiling. Your prompt and any reference image are sent to OpenRouter and the model provider; see
+    <a href="/privacy">privacy</a>. Key setup is covered on the <a href="/providers">providers page</a>.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

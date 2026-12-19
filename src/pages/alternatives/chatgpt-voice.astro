@@ -1,0 +1,60 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.altChatgptVoice;
+const faqs = [
+  { question: 'Can EchoFlow voice mode use OpenAI\'s realtime voice models?', answer: 'Yes. Voice mode supports the OpenAI Realtime API with your own OpenAI key, as well as Gemini Live and ElevenLabs Agents.' },
+  { question: 'How is voice mode billed?', answer: 'EchoFlow does not charge. Your provider bills you: ElevenLabs per minute the call is open, Gemini and OpenAI by token for the audio heard and spoken. Each call is logged in EchoFlow\'s Spend ledger.' },
+  { question: 'Does voice mode have tools or search?', answer: 'No. The voice agent has no tools; it holds a spoken conversation, and each turn is saved into the chat so you can continue by typing.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Comparison"
+  heading="ChatGPT voice mode alternative for Android"
+  lead="Hold live voice conversations on a provider you choose, with your own key and no EchoFlow subscription."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Alternatives', path: '/alternatives' }]}
+  related={[
+    { label: 'Voice mode', href: '/voice-mode' },
+    { label: 'Voice mode setup guide', href: '/guides/voice-mode' },
+    { label: 'All alternatives', href: '/alternatives' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    ChatGPT's voice mode is polished and built into one app. A <strong>ChatGPT voice mode
+    alternative</strong> is worth a look if you want to pick the voice provider, pay per use with
+    <strong>your own API key</strong>, or keep the transcript in local chat storage.
+  </p>
+
+  <ComparisonTable
+    competitorName="ChatGPT voice mode"
+    rows={[
+      { label: 'Voice engines', echoflow: 'ElevenLabs Agents, Gemini Live or OpenAI Realtime, your choice', competitor: "OpenAI's own voice models" },
+      { label: 'Account', echoflow: 'No EchoFlow account; a key for the provider you pick', competitor: 'OpenAI account required' },
+      { label: 'Pricing', echoflow: 'Free app; provider bills your key by usage', competitor: 'Included with OpenAI plans; limits vary by plan' },
+      { label: 'Transcript', echoflow: 'Saved into the chat on your device as normal messages', competitor: 'Within your OpenAI account history' },
+      { label: 'Voice choice', echoflow: 'Provider voices, plus ElevenLabs library and your own voices', competitor: 'OpenAI voice selection' },
+      { label: 'Open source', echoflow: 'Yes (GitHub)', competitor: 'No' },
+      { label: 'Setup', echoflow: 'Add a provider key first', competitor: 'Sign in and talk' },
+    ]}
+  />
+
+  <h2>Who should consider EchoFlow</h2>
+  <p>
+    People who already have an ElevenLabs, Gemini or OpenAI key, want a <strong>BYOK voice
+    AI</strong> without another subscription, or prefer a call screen with live captions and a chat
+    record they can keep. See the <a href="/guides/voice-mode">setup guide</a>.
+  </p>
+
+  <h2>Who should stay with ChatGPT</h2>
+  <p>
+    If you want voice that works instantly inside an account you already pay for, with nothing to
+    configure, ChatGPT is simpler.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

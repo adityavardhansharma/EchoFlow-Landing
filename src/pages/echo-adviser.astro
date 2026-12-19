@@ -1,0 +1,63 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.echoAdviser;
+const faqs = [
+  { question: 'What is Echo Adviser?', answer: 'A mode where any cloud model answers your question and can consult a stronger, domain-specific advisor mid-answer, before committing to an approach or finishing a hard task.' },
+  { question: 'Can I have different advisors for different jobs?', answer: 'Yes. You can set up advisors for jobs such as coding, maths or research, then pick one per chat from the model selector.' },
+  { question: 'Does it work with local models?', answer: 'No. It needs a cloud model and runs on OpenRouter server tools, so you need an OpenRouter key.' },
+  { question: 'Does it cost extra?', answer: 'Yes. Each consult adds cost on top of the main model, billed to your own OpenRouter account.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Echo Adviser"
+  heading="AI advisor model: a stronger brain on call mid-answer"
+  lead="Run a quick everyday model, and let it ask a stronger one for help when the problem gets hard."
+  related={[
+    { label: 'Echo Fusion', href: '/echo-fusion' },
+    { label: 'Echo Agents', href: '/echo-agents' },
+    { label: 'Models', href: '/models' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Strong models are slow and expensive; cheap models stumble on hard parts. Echo Adviser gives
+    you both. Your chat model does the talking, and an <strong>AI advisor model</strong> is
+    consulted in the middle of an answer, before the main model commits to an approach or finishes
+    a difficult task. It is a form of <strong>AI model delegation</strong> that you configure once.
+  </p>
+
+  <h2>Advisors for different jobs</h2>
+  <p>
+    In Settings you add advisors, for example a strong model for coding or maths, and
+    pick one per chat from the model selector. That lets you pair a
+    <strong>fast model with a stronger advisor</strong> and spend the heavy compute only when it
+    matters, rather than running a top-tier model on every message.
+  </p>
+
+  <h2>Turning it on</h2>
+  <p>
+    Echo Adviser is an Echo Labs feature. Switch it on under Settings → Echo Labs so it appears in
+    the chat + menu, then enable it for a conversation. It needs an OpenRouter key and a cloud
+    model, not an on-device <a href="/local-models">local model</a>, and does not work with a custom
+    endpoint selected.
+  </p>
+
+  <h2>Adviser, Fusion or Agents?</h2>
+  <ul>
+    <li><strong>Adviser</strong> — one strong second opinion, called when needed</li>
+    <li><a href="/echo-fusion"><strong>Fusion</strong></a> — several models answer in parallel and a judge combines them</li>
+    <li><a href="/echo-agents"><strong>Agents</strong></a> — a main model hands self-contained tasks to a worker model with web tools</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Experimental, costs vary.</strong> Each consult adds cost, billed by your own provider
+    at the rates of the models you choose. Whether the main model consults the advisor is its own
+    judgement, so it will not happen on every message.
+  </div>
+
+  <FAQ items={faqs} />
+</ContentLayout>

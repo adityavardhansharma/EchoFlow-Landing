@@ -1,0 +1,70 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.intelligentUi;
+const faqs = [
+  { question: 'What is Intelligent UI?', answer: 'Intelligent UI lets a model answer with interactive, native blocks inside the chat—calculators, charts, tables, wizards and games—instead of only text. It is powered by Echo UI, which the model writes in a small language called Weave.' },
+  { question: 'Is Intelligent UI turned on by default?', answer: 'No. The setting defaults to Off. You can choose Balanced for occasional blocks or Immersive for much more of it, under Settings → Intelligent UI.' },
+  { question: 'Does it work with local models?', answer: 'No. Live UI works with cloud models. How much a given model is trusted to build can be adjusted per model in the same settings page.' },
+  { question: 'Does it cost extra?', answer: 'There is no EchoFlow fee, but blocks are written by the model, so replies can be longer. A block that asks the model to update itself makes a further request to your provider, billed on your own key.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Intelligent UI"
+  heading="Generative UI AI chat: live widgets inside your replies"
+  lead="Ask a question and get something you can touch: a calculator, a chart, a table or a small game, right in the conversation."
+  related={[
+    { label: 'Home screen widgets', href: '/home-screen-widgets' },
+    { label: 'Artifacts', href: '/artifacts' },
+    { label: 'Models', href: '/models' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Most chat apps answer in paragraphs. EchoFlow's <strong>generative UI AI chat</strong> lets a
+    model put native, interactive blocks into its reply. They are real Android controls, not
+    screenshots or web pages, so sliders slide and tables sort. Behind the scenes this is called
+    Echo UI, and you control how much of it you get with the Intelligent UI setting.
+  </p>
+
+  <h2>What a model can build</h2>
+  <ul>
+    <li><strong>Calculators</strong> and sliders for loans, budgets, conversions and what-if questions</li>
+    <li><strong>Charts</strong> and <strong>tables</strong> for comparing numbers</li>
+    <li><strong>Step-by-step wizards</strong> that walk you through a decision or a form</li>
+    <li><strong>Games</strong> and learning exercises, such as quizzes and puzzles</li>
+  </ul>
+  <p>
+    This makes EchoFlow an <strong>interactive AI chat</strong> where the answer is a small tool
+    you can adjust, rather than text you have to re-ask.
+  </p>
+
+  <h2>Blocks that update themselves</h2>
+  <p>
+    A block can ask the model to refresh part of itself, for example to fill in a section after you
+    change an input. You can pick a separate model for these live updates, or leave it on the same
+    model as the chat. Blocks the model gets wrong can be repaired automatically with one hidden
+    request, if you turn that on.
+  </p>
+  <p>
+    Blocks you like can be kept in a "Made for you" library and even
+    <a href="/home-screen-widgets">pinned to your home screen</a>.
+  </p>
+
+  <h2>You choose the level</h2>
+  <p>
+    Under Settings → Intelligent UI the level is <strong>Off</strong> (the default),
+    <strong>Balanced</strong> or <strong>Immersive</strong>. Off keeps chats as plain text.
+  </p>
+
+  <div class="callout">
+    <strong>Beta, cloud only.</strong> Live UI works with cloud models, not on-device
+    <a href="/local-models">local models</a>. Results depend on the model, and stronger models build
+    better blocks. You pay your provider directly with your own key.
+  </div>
+
+  <FAQ items={faqs} />
+</ContentLayout>

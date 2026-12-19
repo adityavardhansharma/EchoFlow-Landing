@@ -1,0 +1,51 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.lmStudio;
+const faqs = [
+  { question: 'What port does LM Studio use?', answer: 'LM Studio’s local server defaults to port 1234. Use http://YOUR_PC_IP:1234/v1 as the base URL, and check the Developer tab in LM Studio for the exact address your version shows.' },
+  { question: 'Why can’t my phone reach LM Studio?', answer: 'Usually the server is bound to localhost only, or a firewall is blocking the port. Enable LM Studio’s option to serve on the local network, allow the port through your firewall, and make sure your phone is on the same Wi‑Fi.' },
+  { question: 'Is it safe to expose LM Studio?', answer: 'Only on a trusted LAN or VPN. Never port-forward it to the public internet without authentication and TLS.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Provider"
+  heading="LM Studio Android client: chat with your desktop models"
+  lead="Use models running in LM Studio from your phone through its OpenAI-compatible server."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Providers', path: '/providers' }]}
+  related={[
+    { label: 'Custom Endpoints', href: '/custom-endpoints' },
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'Local Models', href: '/local-models' },
+    { label: 'Connect Ollama', href: '/guides/connect-ollama' },
+    { label: 'Jan', href: '/providers/jan' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    EchoFlow is an <strong>LM Studio Android client</strong>: LM Studio runs the model on your computer, and the phone is just the chat screen.
+    That means <strong>LM Studio on phone</strong> use without squeezing a large model onto mobile hardware, and <strong>LM Studio remote access</strong> that stays on your own network.
+  </p>
+
+  <h2>Set up</h2>
+  <ol>
+    <li>In LM Studio, load a model and start the local server from the Developer view. The default port is 1234.</li>
+    <li>Turn on the option to serve on your local network so devices other than the PC can connect.</li>
+    <li>Find your PC’s LAN IP address, for example 192.168.1.42.</li>
+    <li>In EchoFlow open <strong>Settings → Echo Labs → Custom API Endpoint</strong> and choose the OpenAI-compatible provider.</li>
+    <li>Enter the base URL, such as <code>http://192.168.1.42:1234/v1</code>, then fetch models or type the model name.</li>
+    <li>Select the models you want; only selected ones appear in the chat model picker.</li>
+  </ol>
+
+  <h2>Security on the LAN</h2>
+  <p>
+    A <strong>LM Studio mobile app</strong> workflow is only as safe as the network. Keep it on a trusted home Wi‑Fi or a VPN, restrict the firewall rule to your local subnet, and avoid guest networks.
+    Do not forward the port to the internet. More in <a href="/custom-endpoints">custom endpoints</a>.
+  </p>
+  <p>Menu names and defaults can change between LM Studio releases, so check its documentation. Not affiliated with LM Studio.</p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

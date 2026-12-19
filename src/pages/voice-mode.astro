@@ -1,0 +1,71 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.voiceMode;
+const faqs = [
+  { question: 'Which voice providers does EchoFlow support?', answer: 'ElevenLabs Agents, the Gemini Live API and the OpenAI Realtime API. You use your own key for whichever you choose, and the call screen is the same for all three.' },
+  { question: 'Do I need an API key?', answer: 'Yes. Voice mode uses your own ElevenLabs, Gemini or OpenAI key, and the provider bills you. Each call is also recorded in EchoFlow\'s spend ledger as Voice mode.' },
+  { question: 'Is the conversation saved?', answer: 'Yes. Every turn is saved into the chat as normal messages, so you can keep typing afterwards with the chat\'s own model.' },
+  { question: 'Can I use it with the screen off?', answer: 'Yes. A microphone foreground service keeps the call alive, and holding the phone to your ear turns the screen off and moves sound to the earpiece unless a headset is connected.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Voice"
+  heading="AI voice assistant for Android with your own key"
+  lead="Talk to AI in a live, two-way conversation, with captions on screen and a full record in your chat afterwards."
+  related={[
+    { label: 'Providers', href: '/providers' },
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Models', href: '/models' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    EchoFlow's voice mode is an <strong>AI voice assistant for Android</strong> that does not lock
+    you into one vendor. Pick <strong>ElevenLabs Agents</strong>, <strong>Gemini Live</strong> or
+    <strong>OpenAI Realtime</strong>, add your own key, and start talking. It is a real-time
+    <strong>voice chat with AI</strong>, not dictation followed by a slow reply.
+  </p>
+
+  <h2>Starting and running a call</h2>
+  <p>
+    When a voice provider is ready, an empty composer shows a waveform button where Send normally
+    sits. Tap it and the call screen opens at once with the mic already listening, so what you say
+    while the connection opens is not lost. Captions show the AI's words above a single moving line
+    and yours below. You can type instead of speaking, tap to stop the AI mid-reply, or mute the
+    mic. If you refuse mic permission, the session runs typing-only and the AI still answers aloud.
+  </p>
+  <p>
+    A call ends when you press End, or after five minutes of quiet with a short countdown first. A
+    recap offers to open the chat or keep talking.
+  </p>
+
+  <h2>Choosing a provider and voice</h2>
+  <ul>
+    <li><strong>ElevenLabs</strong> — choose a voice from your own and the public library, a voice style and the language model behind the agent</li>
+    <li><strong>Gemini Live</strong> and <strong>OpenAI Realtime</strong> — speech-to-speech models with a searchable list of built-in voices and a language setting</li>
+  </ul>
+  <p>
+    Configure all of this under Settings → Voice mode. The page appears once any provider can run a
+    call. See <a href="/providers">providers</a> for key setup.
+  </p>
+
+  <h2>Your calls become chats</h2>
+  <p>
+    Each turn is saved to the conversation as it happens, so a crash loses nothing. Afterwards you
+    can continue by text or <a href="/web-search">search the web</a> in the same chat. Audio goes
+    from your phone to the provider you chose; read the <a href="/privacy">privacy page</a> for what
+    EchoFlow itself stores.
+  </p>
+
+  <div class="callout">
+    <strong>Costs and availability.</strong> You pay the voice provider directly, and prices vary by
+    provider and model. Some provider models, such as Gemini's live models, may still be in
+    preview.
+  </div>
+
+  <FAQ items={faqs} />
+</ContentLayout>

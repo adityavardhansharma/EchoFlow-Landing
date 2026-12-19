@@ -5,16 +5,16 @@ import { pages, faqJsonLd } from '../lib/seo';
 
 const seo = pages.localModels;
 const faqs = [
-  { question: 'Can I run an LLM offline on Android?', answer: 'Yes, for supported GGUF models. EchoFlow lets you download curated models or import your own and chat without internet—one feature within a broader multi-model AI platform.' },
+  { question: 'Can I run an LLM offline on Android?', answer: 'Yes, for supported models. EchoFlow runs .litertlm, .task and GGUF models on-device with LiteRT-LM, MediaPipe GenAI and llama.cpp. Download from the built-in catalog, search Hugging Face, or import your own file, then chat without internet.' },
   { question: 'Is EchoFlow only an offline AI app?', answer: 'No. Local models are important but secondary. EchoFlow is primarily a multi-model cloud AI assistant with BYOK, search, documents, research, and images—local inference is optional.' },
-  { question: 'What models work on-device?', answer: 'EchoFlow supports GGUF models including curated picks like Gemma, Qwen, and DeepSeek variants. Performance depends on your device hardware.' },
+  { question: 'What models work on-device?', answer: 'EchoFlow supports LiteRT-LM (.litertlm), MediaPipe (.task) and GGUF models, including curated picks like Gemma and Qwen. Gated Hugging Face models work with an access token. Performance depends on your device hardware.' },
 ];
 ---
 <ContentLayout
   seo={seo}
   kicker="Local models"
   heading="Local LLM on Android — offline AI when you need it"
-  lead="Run supported GGUF models on your phone. One feature in EchoFlow's broader AI platform—not the whole product identity."
+  lead="Run supported LiteRT-LM, MediaPipe and GGUF models on your phone. One feature in EchoFlow's broader AI platform—not the whole product identity."
   related={[
     { label: 'Privacy', href: '/privacy' },
     { label: 'Custom Endpoints', href: '/custom-endpoints' },
@@ -34,7 +34,8 @@ const faqs = [
 
   <h2>Offline chatbot for supported models</h2>
   <ul>
-    <li>Download curated models or <strong>import your own</strong> GGUF files</li>
+    <li>Download curated models, <a href="/hugging-face-models">search Hugging Face</a>, or <strong>import your own</strong> .litertlm, .task or GGUF files</li>
+    <li>Runs on <strong>LiteRT-LM</strong>, <strong>MediaPipe GenAI</strong> or <strong>llama.cpp</strong>, depending on the model</li>
     <li><strong>AI without internet Android</strong> — chat after models are downloaded</li>
     <li>No API key required for local inference</li>
     <li>Works alongside cloud models in the same app</li>

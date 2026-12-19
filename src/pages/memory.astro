@@ -1,0 +1,62 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.memory;
+const faqs = [
+  { question: 'Is Memory turned on by default?', answer: 'No. Memory is opt-in and beta. You connect your own Supermemory key first, and learning from your chats stays off until you give separate consent.' },
+  { question: 'Where are my memories stored?', answer: 'In the memory service you connect, which is Supermemory today. There is no EchoFlow backend, so EchoFlow itself does not hold your memories.' },
+  { question: 'Do local-model chats get uploaded?', answer: 'Chats with on-device models stay on the device unless you explicitly allow cloud memory access for them. Chats you exclude are also kept local.' },
+  { question: 'Can I see and delete what it remembers?', answer: 'Yes. The memory library lists saved memories and lets you view, edit or forget them.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Beta · Echo Labs"
+  heading="AI chat with memory that you control"
+  lead="Let eligible conversations remember lasting preferences, facts and project context, through a memory service you connect and can switch off."
+  related={[
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Providers & API keys', href: '/providers' },
+    { label: 'Web search', href: '/web-search' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Most assistants forget you between conversations. EchoFlow Memory is an <strong>AI chat with memory</strong>
+    that is optional, beta and <strong>BYOK AI memory</strong>: you connect your own account with the memory
+    provider, and it keeps lasting preferences, facts and project context available to future chats.
+  </p>
+
+  <h2>How it works</h2>
+  <p>
+    Memory connects to Supermemory using your key; an EchoBrain option is shown in the app as coming soon and
+    is not active. After you connect, a separate consent step controls whether EchoFlow learns from your
+    chats. Learning happens in the background in batches, and only text you wrote is uploaded, not assistant
+    replies, system prompts or attachments. When you ask something personal, the model can search memory, and
+    you can also tell it to remember something explicitly. That is how it becomes an
+    <strong>AI that remembers you</strong> across chats.
+  </p>
+
+  <h2>Control and visibility</h2>
+  <ul>
+    <li>Opt-in: nothing is uploaded until you connect a key and consent to learning.</li>
+    <li>Browse, search, edit and forget saved memories in the memory library.</li>
+    <li>Exclude chats, and keep on-device model chats local unless you allow cloud access.</li>
+    <li>Use per-reply recall when you want context for one answer without automatic uploads.</li>
+  </ul>
+
+  <h2>Honest caveats</h2>
+  <p>
+    Memory is labelled beta because its controls, providers and learning behaviour are still evolving. It is
+    <strong>private AI memory</strong> only to the extent you trust the service you connect, so read its
+    retention and billing terms. Batching limits how often EchoFlow uploads, but not the tokens the provider may
+    charge for. Never put passwords, API keys or other secrets in memory-enabled conversations. If you want
+    nothing stored, do not enable it; EchoFlow works fully without. Compared with built-in assistant memory, the
+    trade is that you choose and pay for the service. More on data handling is on the
+    <a href="/privacy">privacy page</a>.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

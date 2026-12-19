@@ -1,0 +1,66 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.echoAgents;
+const faqs = [
+  { question: 'What is Echo Agents?', answer: 'A mode where your main model gets web search, web fetch and an Echo Agent, a faster and cheaper worker model, that it can hand self-contained tasks to. The main model decides which tools to use and in what order.' },
+  { question: 'Does the worker see my whole chat?', answer: 'No. The Echo Agent never sees the chat history, only the task the main model gives it. It can search and fetch the web while doing that task.' },
+  { question: 'Can I limit how much the agent does?', answer: 'Yes. Settings include a maximum number of tool-calling steps the Echo Agent may take per task.' },
+  { question: 'Does it work with local models or custom endpoints?', answer: 'No. It needs a cloud main model and an OpenRouter key, and it does not work with a custom endpoint selected.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Echo Agents"
+  heading="AI agent app for Android with search, fetch and a worker model"
+  lead="Give a model real tools and a cheaper worker to delegate to, and let it chain them to get the job done."
+  related={[
+    { label: 'Web search', href: '/web-search' },
+    { label: 'Echo Adviser', href: '/echo-adviser' },
+    { label: 'Echo Fusion', href: '/echo-fusion' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Echo Agents turns a chat model into an <strong>AI agent on Android</strong>. Your main model
+    gets a toolbox: web search, web fetch, and an Echo Agent. It decides what to use and in what
+    order, chaining steps freely. That makes EchoFlow a practical
+    <strong>AI agent app for Android</strong> for tasks that need more than one lookup.
+  </p>
+
+  <h2>Delegating to a worker model</h2>
+  <p>
+    The Echo Agent is a faster, cheaper model that you pick in Settings. The main model hands it
+    self-contained tasks such as gathering details from several pages, and the worker can search
+    and fetch the web while it works. This is <strong>AI subagent delegation</strong>: the worker
+    only sees the task it is given, not your conversation, which keeps it focused and limits what
+    it is shown. A fast, cheap model usually works best.
+  </p>
+
+  <h2>Setting it up</h2>
+  <ol>
+    <li>Add an OpenRouter key (see <a href="/openrouter">OpenRouter</a>).</li>
+    <li>Under Settings → Echo Labs, switch on Echo Agents and add an Echo Agent, optionally capping the tool-calling steps per task.</li>
+    <li>In a chat, enable the mode from the + menu and pick your main model.</li>
+  </ol>
+  <p>
+    The main model must be a cloud model; on-device <a href="/local-models">local models</a> are
+    not supported here.
+  </p>
+
+  <h2>When to use it</h2>
+  <p>
+    Use it for quick multi-step web work. For a long written report with citations,
+    <a href="/deep-research">Deep Research</a> is built for that, and plain
+    <a href="/web-search">web search</a> is lighter for a single lookup.
+  </p>
+
+  <div class="callout">
+    <strong>Experimental, each message can add cost.</strong> Agents make several model and tool
+    calls per reply, billed to your own provider. Results depend heavily on the models you choose.
+  </div>
+
+  <FAQ items={faqs} />
+</ContentLayout>

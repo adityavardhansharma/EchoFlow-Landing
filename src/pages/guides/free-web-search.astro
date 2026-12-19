@@ -1,0 +1,63 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.guideFreeSearch;
+const faqs = [
+  { question: 'Is EchoCrawl really free?', answer: 'It needs no API key and EchoFlow does not charge for it. It uses a public search endpoint that is rate-limited per your network\'s IP address, so heavy use may be throttled.' },
+  { question: 'Does it work with local models?', answer: 'Yes. EchoCrawl is offered to every model as a search tool, including on-device ones. OpenRouter search, by contrast, only works with cloud models.' },
+  { question: 'When should I use a keyed provider instead?', answer: 'Exa, Parallel, Firecrawl and OpenRouter search use your own key and are faster and more complete than free snippets. EchoCrawl is not used by Browser Flow or Deep Research.' },
+];
+const steps = [
+  { name: 'Open the Web search settings', text: 'Go to Settings → Web search.' },
+  { name: 'Select EchoCrawl', text: 'Under Provider, choose EchoCrawl (free web search, no key needed).' },
+  { name: 'Choose where it applies', text: 'Under "Use search with", pick Both, Cloud or Local models.' },
+  { name: 'Turn search on in chat', text: 'In a chat, open the + menu and tap Web search to switch it on for that message, then send your question.' },
+  { name: 'Switch providers any time', text: 'Return to Settings → Web search and select Exa, Parallel, Firecrawl, Context.dev or OpenRouter. Keyed providers ask you to paste and save your key.' },
+];
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to use free AI web search in EchoFlow without an API key',
+  step: steps.map((s) => ({ '@type': 'HowToStep', name: s.name, text: s.text })),
+};
+---
+<ContentLayout
+  seo={seo}
+  kicker="Guide"
+  heading="How to use AI web search without an API key"
+  lead="Give any EchoFlow chat live web results for free with EchoCrawl."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }]}
+  related={[
+    { label: 'Free web search', href: '/free-web-search' },
+    { label: 'Web search', href: '/web-search' },
+    { label: 'Deep Research', href: '/deep-research' },
+  ]}
+  jsonLd={[faqJsonLd(faqs), howTo]}
+>
+  <p>
+    <strong>EchoCrawl</strong> is EchoFlow's free chat search. It needs <strong>no API key</strong>,
+    works with local and cloud models, and EchoFlow does not collect your chats through it.
+  </p>
+
+  <h2>Steps</h2>
+  <ol>
+    {steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}
+  </ol>
+
+  <h2>EchoCrawl or a keyed provider?</h2>
+  <p>
+    EchoCrawl returns free snippets, which suits quick facts and current events. Keyed providers are
+    faster and more complete, and some return full-page content. OpenRouter search runs server-side
+    on OpenRouter and the model decides if and when to search, but it works only with cloud models.
+  </p>
+
+  <h2>Tips</h2>
+  <ul>
+    <li>Switch search on only for questions that need current information.</li>
+    <li>For long, cited reports use <a href="/guides/deep-research">Deep Research</a> with a keyed search provider.</li>
+  </ul>
+
+  <FAQ items={faqs} />
+</ContentLayout>

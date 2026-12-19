@@ -1,0 +1,65 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.artifacts;
+const faqs = [
+  { question: 'What are Artifacts in EchoFlow?', answer: 'Self-contained work products a model creates for you, such as pages, reports and documents. They open in their own workspace where you can preview or read them, inspect the source and revisit earlier versions.' },
+  { question: 'Can I edit an Artifact?', answer: 'You can ask the model to revise it in chat, and each revision is available through version history so you can go back.' },
+  { question: 'Which models can create Artifacts?', answer: 'You can ask any model you have set up. Quality depends on the model you choose, and a stronger model usually writes better documents.' },
+  { question: 'Is this like Claude Artifacts?', answer: 'The idea is the same: output you can open beside the chat. EchoFlow works with models from many providers and runs on Android with your own keys.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Creative tools"
+  heading="AI artifacts on Android: reports, pages and documents"
+  lead="Ask for something finished, then preview it, read the source, revise it in chat and go back through its history."
+  related={[
+    { label: 'Projects', href: '/projects' },
+    { label: 'Documents', href: '/documents' },
+    { label: 'Deep Research', href: '/deep-research' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Some answers should not be a scroll of chat text. EchoFlow's <strong>AI artifacts on
+    Android</strong> let a model create a page, report or other self-contained document and open it
+    in its own workspace. It is the practical way to use an <strong>AI report generator app</strong>
+    from your phone.
+  </p>
+
+  <h2>Preview, read, inspect</h2>
+  <p>
+    An Artifact can be previewed or read like a finished piece, and you can inspect its source when
+    you want to see exactly what the model wrote. That makes it useful as an
+    <strong>AI document generator for Android</strong>: draft a briefing, a one-page site, or a
+    structured write-up and check it properly rather than squinting at a chat bubble.
+  </p>
+
+  <h2>Revise with version history</h2>
+  <p>
+    Tell the model what to change in chat, such as a shorter intro or a different layout. Each
+    revision can be revisited through version history, so an experiment that goes wrong is never
+    a loss. Treat it as an <strong>AI canvas for Android</strong> that remembers where it has been.
+  </p>
+
+  <h2>Pair it with the rest of EchoFlow</h2>
+  <ul>
+    <li>Feed it findings from <a href="/deep-research">Deep Research</a> or <a href="/web-search">web search</a></li>
+    <li>Base it on files in a <a href="/projects">Project</a> or <a href="/documents">uploaded documents</a></li>
+    <li>Switch <a href="/models">models</a> between drafts to compare style and quality</li>
+  </ul>
+  <p>
+    If you are looking for a <strong>Claude Artifacts alternative</strong> that is not tied to one
+    vendor, this is it: the same kind of workflow with the model of your choice.
+  </p>
+
+  <div class="callout">
+    <strong>Costs and accuracy.</strong> Model usage is billed by your own provider. Models can get
+    facts wrong, so check anything important before you share a document.
+  </div>
+
+  <FAQ items={faqs} />
+</ContentLayout>
