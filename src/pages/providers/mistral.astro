@@ -1,0 +1,61 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.providerMistral;
+const faqs = [
+  { question: 'Does the same Mistral key work for dictation?', answer: 'Yes. With Direct Cloud APIs on and your key saved, EchoFlow can run Voxtral Small Transcribe 3 on your Mistral account for dictation. Without a key it runs through OpenRouter instead.' },
+  { question: 'Which Mistral models can I choose?', answer: 'EchoFlow fetches the model list with your key and keeps chat models, dropping speech, OCR, embedding and moderation ones. You can also type a model ID.' },
+  { question: 'Can I send images to Mistral models?', answer: 'Yes, to the models Mistral’s own list marks as vision-capable, such as Mistral Medium and Pixtral. Codestral, Devstral and Voxtral are text-only, and PDFs are off.' },
+  { question: 'Is Mistral usage shown in Spend?', answer: 'No. Spend tracking covers a fixed set of providers and Mistral is not among them yet, so check your Mistral console for costs.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Provider"
+  heading="Mistral API on Android: chat and dictation with your key"
+  lead="Use your own Mistral API key in EchoFlow for chat with Mistral models and for Voxtral speech-to-text."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Providers', path: '/providers' }]}
+  related={[
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'Dictation', href: '/dictation' },
+    { label: 'Models', href: '/models' },
+    { label: 'OpenRouter', href: '/openrouter' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    EchoFlow is a <strong>Mistral API Android app</strong>: add your key and it calls Mistral’s La Plateforme API at
+    <code>api.mistral.ai</code> directly. As a <strong>Mistral AI client</strong> it sits next to GPT, Claude and Gemini, so you
+    can switch models without switching apps, and a handy <strong>Le Chat alternative</strong> for people who want their own key
+    and local chat history.
+  </p>
+
+  <h2>Add Mistral</h2>
+  <ol>
+    <li>Create an API key on Mistral’s platform.</li>
+    <li>In EchoFlow go to <strong>Settings → Custom</strong> and enable <strong>Direct Cloud APIs</strong>.</li>
+    <li>Open <strong>Mistral</strong>, paste the key and switch it on.</li>
+    <li>Fetch models (or enter an ID), pick your favourites and begin a chat.</li>
+  </ol>
+
+  <h2>Chat, images and tools</h2>
+  <p>
+    You can <strong>use Mistral with an API key</strong> for ordinary chat, and tool calling means
+    <a href="/web-search">web search</a> works when a search provider is configured. Images go to models that Mistral’s
+    listing flags as vision-capable. Keys stay on your device and requests are not proxied.
+  </p>
+
+  <h2>Mistral for dictation too</h2>
+  <p>
+    The Mistral page also has a Dictation card. EchoFlow can run Voxtral Small Transcribe 3 on your Mistral account, described in
+    the app as supporting 50 languages, and you can make it your speech-to-text model with one tap. See
+    <a href="/dictation">dictation</a> for the other options.
+  </p>
+  <p>
+    Mistral usage does not appear in EchoFlow’s <a href="/spend-tracking">spend tracking</a> yet. Not affiliated with Mistral AI.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>
