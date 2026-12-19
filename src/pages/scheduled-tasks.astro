@@ -1,0 +1,69 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.scheduledTasks;
+const faqs = [
+  { question: 'Can a scheduled task use an on-device model?', answer: 'Yes. Each schedule remembers the model you chose, and on-device models run on the phone itself. EchoFlow warms a local model up shortly before it is due, and a run waits for the model if another job is using it.' },
+  { question: 'What happens if my phone is off at the scheduled time?', answer: 'EchoFlow allows an hour of lateness. If the phone was unavailable for longer, the run is marked as missed and a note appears in the conversation. Tasks are restored after a reboot, an app update, or a change of time or time zone.' },
+  { question: 'Can a scheduled task search the web?', answer: 'Only if web search is set up in Settings. A run then decides for itself whether the task needs current information. Without it, the model works from its own knowledge and says so when live data would have been needed.' },
+  { question: 'Does it run at the exact minute?', answer: 'Not guaranteed. Android decides when background work actually starts to save battery, so a run can start a little after the chosen time.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Automation"
+  heading="Scheduled AI tasks on Android"
+  lead="Describe a recurring or one-time task in plain language and EchoFlow runs it for you, then sends the result as a notification."
+  related={[
+    { label: 'Web search', href: '/web-search' },
+    { label: 'Local models', href: '/local-models' },
+    { label: 'Providers & API keys', href: '/providers' },
+    { label: 'Spend tracking', href: '/spend-tracking' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    <strong>Scheduled AI tasks</strong> turn a prompt you would otherwise retype into something that arrives on its own:
+    a morning briefing, a weekly summary, a practice question or a reminder. You set one up by chatting, and EchoFlow
+    keeps time for you, with the model you picked.
+  </p>
+
+  <h2>Create a schedule by chatting</h2>
+  <ol>
+    <li>Open the chat drawer and choose <strong>Schedules</strong>.</li>
+    <li>Tap <strong>New schedule</strong>, pick one of the starter ideas, or choose <strong>Describe your own</strong>.</li>
+    <li>Say what you want and roughly when, for example “a short tech brief every weekday morning”.</li>
+    <li>EchoFlow drafts a card with the title, instruction and timing, fills in sensible defaults, and tells you what it assumed. You can keep chatting to change it or edit the card by hand.</li>
+  </ol>
+  <p>
+    A <strong>recurring AI task</strong> can repeat every hour, day, week (on the days you choose) or month, or run
+    just once, with an optional end date. Because the whole thing is a conversation, it works as a
+    <strong>scheduled AI assistant</strong> and as a reminder tool alike.
+  </p>
+
+  <h2>Runs, notifications and managing tasks</h2>
+  <p>
+    Each run posts its answer into the same conversation, so you can read earlier results, give feedback such as
+    “shorter” and have the instruction adjusted. You also get a notification with the first line of the answer, and
+    tapping it opens the thread. The Schedules screen lists tasks as <strong>Active</strong>, <strong>Paused</strong> or
+    <strong>Ended</strong>, and you can ask the chat to pause, resume, end or run a task now. Deleting a task is a
+    deliberate action in the menu; its conversation and earlier answers stay in your chats.
+  </p>
+
+  <h2>What to expect</h2>
+  <ul>
+    <li>The task uses the model saved with it. A cloud model needs its provider key, while an on-device model runs on the phone.</li>
+    <li>A run can use <a href="/web-search">web search</a> if you have set it up, and only when the task calls for current information.</li>
+    <li>Android schedules background work to save battery, so start times can drift slightly.</li>
+    <li>A run can be missed if the phone was unavailable for over an hour; EchoFlow notes it in the conversation.</li>
+    <li>Only one run of a task happens at a time, and a run that overlaps the previous one is recorded as missed.</li>
+  </ul>
+  <p>
+    Cloud-model runs are billed by your provider as usual, so you can keep an eye on them with
+    <a href="/spend-tracking">spend tracking</a>.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>
