@@ -1,5 +1,12 @@
 import type { APIRoute } from 'astro';
 import { SITE_URL, TAGLINE, GITHUB_REPO, absoluteUrl, pages, type PageSEO } from '../lib/seo';
+import { competitors } from '../data/competitors';
+
+const competitorPages: PageSEO[] = competitors.map((c) => ({
+  path: `/alternatives/${c.slug}`,
+  intent: 'comparison',
+  ...c.seo,
+}));
 
 // llms.txt (https://llmstxt.org): a plain-markdown site map for AI assistants and answer engines.
 const sections: [string, (p: PageSEO) => boolean][] = [
@@ -10,7 +17,11 @@ const sections: [string, (p: PageSEO) => boolean][] = [
 ];
 
 export const GET: APIRoute = () => {
-  const remaining = Object.values(pages).filter((p) => p.path !== '/');
+  const competitorPaths = new Set(competitorPages.map((p) => p.path));
+  const remaining = [
+    ...Object.values(pages).filter((p) => p.path !== '/' && !competitorPaths.has(p.path)),
+    ...competitorPages,
+  ];
   const lines = [
     '# EchoFlow',
     '',
