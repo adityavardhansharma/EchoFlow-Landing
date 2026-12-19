@@ -62,8 +62,11 @@ export const alternativeLinks: NavLink[] = [
   { label: 'Poe alternative', href: '/alternatives/poe' },
   { label: 'Gemini alternative', href: '/alternatives/gemini' },
   { label: 'Copilot alternative', href: '/alternatives/copilot' },
+  { label: 'Grok alternative', href: '/alternatives/grok' },
+  { label: 'Chatbox alternative', href: '/alternatives/chatbox' },
   { label: 'ChatGPT voice alternative', href: '/alternatives/chatgpt-voice' },
   { label: 'Best OpenRouter clients', href: '/alternatives/openrouter-clients' },
+  { label: 'All comparisons', href: '/alternatives' },
 ];
 
 export const guideLinks: NavLink[] = [
