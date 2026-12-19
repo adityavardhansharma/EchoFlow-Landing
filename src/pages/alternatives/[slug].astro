@@ -1,0 +1,71 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import FAQ from '../../components/FAQ.astro';
+import { faqJsonLd, type PageSEO } from '../../lib/seo';
+import { competitors } from '../../data/competitors';
+import type { Competitor } from '../../data/competitors/types';
+
+export function getStaticPaths() {
+  return competitors.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props as { c: Competitor };
+const seo: PageSEO = { path: `/alternatives/${c.slug}`, intent: 'comparison', ...c.seo };
+---
+<ContentLayout
+  seo={seo}
+  kicker="Comparison"
+  heading={c.heading}
+  lead={c.lead}
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Alternatives', path: '/alternatives' }]}
+  related={[...c.related, { label: 'All comparisons', href: '/alternatives' }]}
+  jsonLd={faqJsonLd(c.faqs)}
+>
+  {c.overview.map((p) => <p set:html={p} />)}
+
+  <h2>EchoFlow vs {c.name} at a glance</h2>
+  <ComparisonTable competitorName={c.name} rows={c.rows} />
+
+  <h2>Where EchoFlow is better</h2>
+  {c.advantages.map((a) => (
+    <>
+      <h3>{a.title}</h3>
+      <p set:html={a.body} />
+    </>
+  ))}
+
+  <h2>{c.name} pricing and platforms</h2>
+  <p set:html={c.pricing} />
+  <p><strong>Platforms:</strong> {c.platforms}</p>
+  <p>
+    <strong>EchoFlow:</strong> free and open-source (MIT) on Android 7.0+. You pay model providers
+    directly for what you use, or nothing at all with <a href="/local-models">on-device models</a>
+    and <a href="/free-web-search">free web search</a>.
+  </p>
+
+  <h2>Where {c.name} is stronger</h2>
+  <ul>
+    {c.theirStrengths.map((s) => <li set:html={s} />)}
+  </ul>
+
+  <h2>Which should you choose?</h2>
+  <p set:html={c.chooseEchoFlow} />
+  <p set:html={c.chooseThem} />
+
+  <FAQ items={c.faqs} />
+
+  <p class="sources">
+    Facts about {c.name} checked against its own pages in {c.verified}:{' '}
+    {c.sources.map((s, i) => (
+      <>
+        {i > 0 && ', '}
+        <a href={s.url} target="_blank" rel="noopener nofollow">{s.label}</a>
+      </>
+    ))}. Products change; check the vendor for current details. EchoFlow is not affiliated with {c.maker}.
+  </p>
+</ContentLayout>
+
+<style>
+  .sources { margin-top: 2rem; font-size: .85rem; }
+</style>
