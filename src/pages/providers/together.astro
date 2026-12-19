@@ -1,0 +1,55 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.providerTogether;
+const faqs = [
+  { question: 'Is Together AI free in EchoFlow?', answer: 'EchoFlow is free and open source, but Together AI bills API usage on your own account. You supply the key.' },
+  { question: 'Which Together AI models appear?', answer: 'Whatever your key can list. EchoFlow fetches Together’s model list and keeps chat, language and code models, and you can enter any model ID manually.' },
+  { question: 'Does EchoFlow proxy my requests?', answer: 'No. Requests go from your phone straight to api.together.xyz with your key, and chats are stored on the device.' },
+  { question: 'Can Together models use web search?', answer: 'Yes, through tool calling, once you have a web search provider configured in EchoFlow. Image attachments are only sent to models recognised as vision-capable.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Provider"
+  heading="Together AI on Android: open-weight models with your key"
+  lead="Connect your Together AI API key to EchoFlow and chat with the open models Together hosts, straight from your phone."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Providers', path: '/providers' }]}
+  related={[
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'Groq', href: '/providers/groq' },
+    { label: 'Models', href: '/models' },
+    { label: 'Custom Endpoints', href: '/custom-endpoints' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Together AI hosts a wide range of open-weight models behind an OpenAI-compatible API. EchoFlow is a
+    <strong>Together AI Android app</strong> in the bring-your-own-key sense: paste a key and it calls
+    <code>api.together.xyz</code> directly, making it a <strong>Together AI client</strong> beside your other providers.
+  </p>
+
+  <h2>Add Together AI</h2>
+  <ol>
+    <li>Create an API key in your Together AI account.</li>
+    <li>In EchoFlow open <strong>Settings → Custom</strong> and turn on <strong>Direct Cloud APIs</strong>.</li>
+    <li>Open <strong>Together AI</strong>, paste the key and enable it.</li>
+    <li>Fetch models (or type an ID), select the ones you want and start chatting.</li>
+  </ol>
+
+  <h2>Open-weight models on Android</h2>
+  <p>
+    If you prefer <strong>open-weight models on Android</strong> without running them locally, Together is one route; the
+    other is <a href="/local-models">on-device models</a>. Which models you see depends on your Together account, so check
+    their catalogue rather than assuming a particular one is there. A <strong>Together API chat app</strong> setup in EchoFlow
+    keeps your history local and lets you switch between vendors mid-conversation.
+  </p>
+  <p>
+    Together usage is not currently included in EchoFlow’s <a href="/spend-tracking">spend tracking</a>, so use Together’s
+    dashboard for billing. Not affiliated with Together AI.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

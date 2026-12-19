@@ -234,7 +234,7 @@ Use GSC + keyword tool before prioritising content expansion:
 
 ---
 
-## December 2026 expansion (31 routes, 54 total)
+## December 2026 expansion (36 routes, 59 total)
 
 Metadata for every route is in `src/lib/seo.ts`; links are in `src/lib/navigation.ts` (footer, hubs).
 
@@ -246,7 +246,7 @@ Metadata for every route is in `src/lib/seo.ts`; links are in `src/lib/navigatio
 
 Technical changes: `@astrojs/sitemap` generates `sitemap-index.xml` (the hand-written `sitemap.xml` is gone); `robots.txt` is generated from `SITE_URL`; sitewide `MobileApplication` JSON-LD names Echo Labs as publisher and adds screenshots, feature list and release notes; minimum Android version corrected to 7.0 (API 24).
 
-Candidates for later pages: Scheduled Tasks, Spend tracking, Groq / Mistral / Together provider pages.
+Follow-up in the same release: `/scheduled-tasks`, `/spend-tracking`, `/providers/groq`, `/providers/mistral`, `/providers/together` (59 routes total).
 
 ---
 
