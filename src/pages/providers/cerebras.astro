@@ -1,0 +1,53 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.providerCerebras;
+const faqs = [
+  { question: 'Is Cerebras free in EchoFlow?', answer: 'EchoFlow is free and open source, but Cerebras bills you for API usage according to its own plans. You supply your own key.' },
+  { question: 'Which Cerebras models can I use?', answer: 'Whatever your Cerebras account can access. EchoFlow can fetch the model list with your key, and you can enter a model ID manually.' },
+  { question: 'Does EchoFlow proxy my requests?', answer: 'No. Requests go from your phone directly to Cerebras’ API using your key.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Provider"
+  heading="Cerebras API on Android: fast AI chat with your key"
+  lead="Connect your Cerebras API key to EchoFlow and chat with Cerebras-hosted models from your phone."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Providers', path: '/providers' }]}
+  related={[
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'xAI Grok', href: '/providers/xai-grok' },
+    { label: 'Models', href: '/models' },
+    { label: 'Custom Endpoints', href: '/custom-endpoints' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Cerebras is known for very quick inference, which suits a chat app well. EchoFlow acts as a
+    <strong>Cerebras API Android</strong> client: you bring the key, and it calls <code>api.cerebras.ai</code> directly.
+    Think of it as a <strong>Cerebras client</strong> that sits next to your other providers, not a replacement for them.
+  </p>
+
+  <h2>Add Cerebras</h2>
+  <ol>
+    <li>Create an API key in your Cerebras account.</li>
+    <li>In EchoFlow go to <strong>Settings → Custom</strong> and enable <strong>Direct Cloud APIs</strong>.</li>
+    <li>Open <strong>Cerebras</strong>, paste your key and switch it on.</li>
+    <li>Fetch models (or type an ID), pick the ones you want, and start chatting.</li>
+  </ol>
+
+  <h2>A <strong>Cerebras inference app</strong> that stays flexible</h2>
+  <p>
+    If you are chasing the <strong>fastest AI chat app</strong> experience, keep Cerebras models in your picker for quick answers
+    and switch to another vendor when you need a different model. Keys are stored on your device and chat history stays local.
+    Browse <a href="/providers">other providers</a> or connect your own server via <a href="/custom-endpoints">custom endpoints</a>.
+  </p>
+  <p>
+    Speed depends on the model, your network and Cerebras’ current load, so treat any figures you see elsewhere as indicative.
+    Not affiliated with Cerebras.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

@@ -1,0 +1,57 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.freeWebSearch;
+const faqs = [
+  { question: 'Is EchoCrawl really free?', answer: 'Yes, there is no search API key to buy or configure. It has a free daily limit per network, and if you hit it EchoFlow says so and suggests trying later or adding a Firecrawl key.' },
+  { question: 'What does EchoCrawl return?', answer: 'Titles and short snippets from the live web, which the model uses to answer. It does not fetch full pages, so deeper tasks may be better served by Exa, Parallel, Firecrawl or Context.dev.' },
+  { question: 'Does EchoCrawl work with Deep Research or Browser Flow?', answer: 'No. EchoCrawl is for normal chat web search only. Deep Research, the Data Agent and Browser Flow need their own keyed providers.' },
+  { question: 'Do I still pay for the model?', answer: 'Search is free, but the model answering your question is not unless you use an on-device model. You pay your chosen provider for those tokens.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Web search"
+  heading="Free AI search with no API key: EchoCrawl in EchoFlow"
+  lead="Turn on web search in chat without signing up for a search service. EchoCrawl is built in and needs no key."
+  related={[
+    { label: 'Web search', href: '/web-search' },
+    { label: 'Deep Research', href: '/deep-research' },
+    { label: 'Privacy', href: '/privacy' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Most AI search setups ask you to create an account and paste in a search key first. EchoFlow's
+    <strong>EchoCrawl</strong> skips that: it is a <strong>free web search for AI chat</strong> that needs
+    <strong>no API key</strong>, so you can give a model <strong>free AI internet access</strong> the moment
+    you install the app. It is one of several search options, alongside <a href="/web-search">Exa, Parallel,
+    Firecrawl and OpenRouter search</a>.
+  </p>
+
+  <h2>How EchoCrawl works</h2>
+  <p>
+    When you enable search for a message or set it as your default, EchoFlow runs the search from your phone and
+    hands the model titles and short snippets from the live web. The model reads those and writes the answer, so
+    it can cover news, prices or documentation that postdate its training. EchoCrawl does not scrape full pages.
+    For longer source material, switch to a keyed provider, which can return fuller page content.
+  </p>
+
+  <h2>Limits worth knowing</h2>
+  <ul>
+    <li>A free daily limit applies per network. Shared connections may reach it sooner, and the app tells you when it has.</li>
+    <li>Snippets are shorter than full-page results, so detail can be thinner.</li>
+    <li>It is for chat only: <a href="/deep-research">Deep Research</a>, the Data Agent and Browser Flow use keyed providers.</li>
+  </ul>
+
+  <h2>Privacy</h2>
+  <p>
+    There is no EchoFlow server in the middle, but your search query does leave the device to reach the search
+    service, and the results go to whichever model you are using. If you want to keep everything on the phone,
+    leave search off. Read the <a href="/privacy">privacy page</a> for how EchoFlow handles data.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

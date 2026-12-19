@@ -1,0 +1,51 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.jan;
+const faqs = [
+  { question: 'What port does Jan’s API server use?', answer: 'Jan’s local API server has defaulted to port 1337, but check the Local API Server settings in your version of Jan for the exact host, port and API key.' },
+  { question: 'Does Jan require an API key?', answer: 'Jan’s local API server has an API key setting. If one is set, enter the same key in EchoFlow.' },
+  { question: 'Can I use Jan from outside my home?', answer: 'Only through something secure such as a VPN. Do not expose the server to the public internet.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Provider"
+  heading="Jan AI Android client: use Jan’s local API from your phone"
+  lead="Chat with models served by Jan on your computer through its OpenAI-compatible local API server."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Providers', path: '/providers' }]}
+  related={[
+    { label: 'Custom Endpoints', href: '/custom-endpoints' },
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'Local Models', href: '/local-models' },
+    { label: 'LM Studio', href: '/providers/lm-studio' },
+    { label: 'vLLM', href: '/providers/vllm' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Jan can run models on your desktop and expose them through a <strong>Jan local API server</strong>.
+    EchoFlow turns that into a <strong>Jan AI Android client</strong>: the computer does the inference, and the phone is the chat screen.
+    It is a simple way to use <strong>Jan AI on phone</strong> without a dedicated <strong>Jan mobile app</strong>.
+  </p>
+
+  <h2>Set up</h2>
+  <ol>
+    <li>In Jan, download a model and start the local API server from its settings. The default port is 1337.</li>
+    <li>Set an API key in Jan if it asks for one, and make sure the server listens on an address your phone can reach, not only localhost.</li>
+    <li>Find your computer’s LAN IP, for example 192.168.1.42.</li>
+    <li>In EchoFlow open <strong>Settings → Echo Labs → Custom API Endpoint</strong> and choose the OpenAI-compatible provider.</li>
+    <li>Enter <code>http://192.168.1.42:1337/v1</code> and the key, fetch models or type the model ID, and pick the ones to show.</li>
+  </ol>
+
+  <h2>Security</h2>
+  <p>
+    Treat the server like any LAN service. Stay on a trusted Wi‑Fi or VPN, keep an API key set, and allow the port only from your local subnet in the firewall.
+    Do not forward it to the internet. See <a href="/custom-endpoints">custom endpoints</a> for broader guidance.
+  </p>
+  <p>Jan’s settings and defaults change between releases, so confirm them in its documentation. Not affiliated with Jan.</p>
+
+  <FAQ items={faqs} />
+</ContentLayout>
