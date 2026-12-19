@@ -578,7 +578,63 @@ export const pages: Record<string, PageSEO> = {
     intent: 'informational',
   },
 
+  scheduledTasks: {
+    path: '/scheduled-tasks',
+    title: 'Scheduled AI Tasks on Android — Recurring Prompts & Reminders | EchoFlow',
+    description:
+      'Ask EchoFlow to run a task on a schedule — daily briefings, weekly summaries or one-time reminders. Create them in plain language and get the result as a notification on Android.',
+    primaryKeyword: 'scheduled AI tasks',
+    secondaryKeywords: [
+      'recurring AI prompts',
+      'AI daily briefing app',
+      'schedule ChatGPT prompt alternative',
+      'AI reminders Android',
+    ],
+    intent: 'informational',
+  },
+  spendTracking: {
+    path: '/spend-tracking',
+    title: 'Track AI API Spend on Android — On-Device Usage Ledger | EchoFlow',
+    description:
+      'See how much each API key has spent in EchoFlow. An on-device ledger breaks down AI usage cost by provider, model and day — no account, nothing uploaded.',
+    primaryKeyword: 'track AI API spending',
+    secondaryKeywords: [
+      'OpenRouter usage tracker',
+      'API cost tracker app',
+      'LLM spend tracking',
+      'AI usage dashboard Android',
+    ],
+    intent: 'informational',
+  },
+
   // Providers and model hosts
+  providerGroq: {
+    path: '/providers/groq',
+    title: 'Use Groq on Android — Fast AI Chat with Your Groq API Key | EchoFlow',
+    description:
+      'Connect your Groq API key to EchoFlow and chat with Groq-hosted open models at high speed on Android. Open-source client, keys stored on your device.',
+    primaryKeyword: 'Groq API Android app',
+    secondaryKeywords: ['Groq client', 'Groq chat app', 'use Groq with API key'],
+    intent: 'commercial',
+  },
+  providerMistral: {
+    path: '/providers/mistral',
+    title: 'Use Mistral AI on Android with Your API Key | EchoFlow',
+    description:
+      'Chat with Mistral models on Android using your own Mistral API key. Switch between Mistral, GPT, Claude and Gemini in one open-source app with local chat history.',
+    primaryKeyword: 'Mistral API Android app',
+    secondaryKeywords: ['Mistral AI client', 'Le Chat alternative', 'use Mistral with API key'],
+    intent: 'commercial',
+  },
+  providerTogether: {
+    path: '/providers/together',
+    title: 'Together AI on Android — Open-Source Models with Your API Key | EchoFlow',
+    description:
+      'Use Together AI on Android with your own API key and chat with open-weight models like Llama, Qwen and DeepSeek in EchoFlow. Keys and chats stay on your device.',
+    primaryKeyword: 'Together AI Android app',
+    secondaryKeywords: ['Together AI client', 'open-weight models on Android', 'Together API chat app'],
+    intent: 'commercial',
+  },
   providerXai: {
     path: '/providers/xai-grok',
     title: 'Use Grok on Android with Your xAI API Key | EchoFlow',

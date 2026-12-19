@@ -1,0 +1,57 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.spendTracking;
+const faqs = [
+  { question: 'Where is the spend data stored?', answer: 'On your phone. EchoFlow records one row per request in a local database, and the request log never leaves the device. The only extra calls are OpenRouter’s own key-usage endpoint and a public price list.' },
+  { question: 'Are the dollar figures exact?', answer: 'Where the provider reports a cost, EchoFlow shows that figure. For OpenAI, Anthropic and Gemini it is an estimate from published list prices, and a model missing from the price list stays unpriced rather than guessed. Your provider’s invoice remains the source of truth.' },
+  { question: 'Which providers are tracked?', answer: 'OpenRouter, OpenAI, Anthropic, Google Gemini, xAI, Deepgram, ElevenLabs, Exa, Cerebras, Sarvam, Parallel and Firecrawl. Groq, Mistral and Together AI chats do not currently appear in the Spend screen.' },
+  { question: 'Does it show spend from before I installed it?', answer: 'Only for OpenRouter, because its key totals include everything the key has paid for. For other providers, EchoFlow itemises requests from the moment tracking began on your phone.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Settings"
+  heading="Track AI API spending on Android"
+  lead="See what your own API keys have cost, by provider, model and day, from a ledger that stays on your phone."
+  related={[
+    { label: 'Providers & API keys', href: '/providers' },
+    { label: 'Models', href: '/models' },
+    { label: 'OpenRouter', href: '/openrouter' },
+    { label: 'Scheduled tasks', href: '/scheduled-tasks' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    When you bring your own keys, the bill lands with each provider. EchoFlow adds a <strong>Spend</strong> screen so you can
+    <strong>track AI API spending</strong> in one place: a total, a chart and a breakdown for every key you have saved.
+    It is an <strong>AI usage cost tracker</strong> with no account and nothing to upload.
+  </p>
+  <img class="feature-shot" style="max-width:320px" src="/brand/shot-spend-month.png" alt="EchoFlow Spend screen with a monthly chart on Android" width="540" height="1200" loading="lazy" />
+
+  <h2>Where to find it</h2>
+  <p>
+    Open <strong>Settings → Spend</strong>. Switch between all time, month, week and today. Each provider has its own page with
+    a request log and a detail view for individual requests. Days, weeks and months follow UTC, matching OpenRouter.
+  </p>
+
+  <h2>How cost is worked out</h2>
+  <ul>
+    <li><strong>Reported by the provider:</strong> OpenRouter and xAI return a cost with each response, and EchoFlow records it. OpenRouter’s key totals and any key limit are fetched from its key endpoint too.</li>
+    <li><strong>List prices:</strong> OpenAI, Anthropic and Gemini return token counts only. EchoFlow prices them from published per-token rates, taken from OpenRouter’s public model list and cached for a day. The provider pages label these as list prices.</li>
+    <li><strong>Other units:</strong> Cerebras and Sarvam are shown in tokens, Firecrawl in credits and Parallel in requests. These are not added into the dollar total.</li>
+    <li>Search and voice services such as Exa, Deepgram and ElevenLabs are tracked too, in dollars.</li>
+  </ul>
+  <img class="feature-shot" style="max-width:320px" src="/brand/shot-spend-providers.png" alt="EchoFlow Spend screen listing providers by dollars spent on Android" width="540" height="1200" loading="lazy" />
+
+  <h2>Private by design</h2>
+  <p>
+    The ledger records usage figures from responses and keeps a short hash of each key to tell keys apart, not the key itself.
+    That makes it a <strong>private AI spend tracker</strong>. If you also use <a href="/scheduled-tasks">scheduled tasks</a>
+    or <a href="/providers">several providers</a>, the totals include them. Treat the numbers as a guide, since list-price estimates can differ from your invoice.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

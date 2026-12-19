@@ -31,12 +31,17 @@ export const featureLinks: NavLink[] = [
   { label: 'Video Generation', href: '/video-generation', description: 'Text to video' },
   { label: 'EchoOCR', href: '/ocr', description: 'Read scanned documents' },
   { label: 'Free Web Search', href: '/free-web-search', description: 'EchoCrawl, no key needed' },
+  { label: 'Scheduled Tasks', href: '/scheduled-tasks', description: 'Recurring AI tasks' },
+  { label: 'Spend Tracking', href: '/spend-tracking', description: 'What each key has spent' },
 ];
 
 export const providerLinks: NavLink[] = [
   { label: 'Grok (xAI)', href: '/providers/xai-grok' },
   { label: 'Cerebras', href: '/providers/cerebras' },
   { label: 'Sarvam AI', href: '/providers/sarvam' },
+  { label: 'Groq', href: '/providers/groq' },
+  { label: 'Mistral', href: '/providers/mistral' },
+  { label: 'Together AI', href: '/providers/together' },
   { label: 'Hugging Face models', href: '/hugging-face-models' },
   { label: 'LM Studio', href: '/providers/lm-studio' },
   { label: 'vLLM', href: '/providers/vllm' },
