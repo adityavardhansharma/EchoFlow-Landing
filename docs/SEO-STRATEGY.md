@@ -234,6 +234,22 @@ Use GSC + keyword tool before prioritising content expansion:
 
 ---
 
+## December 2026 expansion (78 new routes, 101 total)
+
+Metadata for every route is in `src/lib/seo.ts`; links are in `src/lib/navigation.ts` (footer, hubs).
+
+- **Features:** `/intelligent-ui`, `/home-screen-widgets`, `/voice-mode`, `/projects`, `/artifacts`, `/echo-fusion`, `/echo-adviser`, `/echo-agents`, `/browser-flow`, `/data-agent`, `/dictation`, `/memory`, `/video-generation`, `/ocr`, `/free-web-search`
+- **Providers:** `/providers/xai-grok`, `/providers/cerebras`, `/providers/sarvam`, `/providers/lm-studio`, `/providers/vllm`, `/providers/jan`, `/hugging-face-models`
+- **Guides (HowTo JSON-LD):** `/guides/voice-mode`, `/guides/intelligent-ui`, `/guides/system-wide-dictation`, `/guides/free-web-search`, `/guides/deep-research`
+- **Comparisons:** 48 detailed competitor comparison pages driven by `src/data/competitors/entries/*.ts` via `src/pages/alternatives/[slug].astro` (covering BYOK/multi-model clients, multi-agent/group-chat tools, AI research/autonomous agents, and mobile/conversational apps), plus `/alternatives/chatgpt-voice` and `/alternatives/openrouter-clients` (ItemList JSON-LD)
+- **Changelog:** `/changelog`, rendered from GitHub Releases at build time (set `GITHUB_TOKEN` in the build env to avoid API rate limits)
+
+Technical changes: `@astrojs/sitemap` generates `sitemap-index.xml` (the hand-written `sitemap.xml` is gone); `robots.txt` is generated from `SITE_URL` and explicitly allows AI crawlers; `llms.txt` provides a plain-markdown index for AI assistants; sitewide `MobileApplication` JSON-LD names Echo Labs as publisher and adds screenshots, feature list and release notes; minimum Android version corrected to 7.0 (API 24).
+
+Follow-up in the same release: `/scheduled-tasks`, `/spend-tracking`, `/providers/groq`, `/providers/mistral`, `/providers/together`, plus the 48-competitor comparison hub and pages (101 routes total).
+
+---
+
 ## Differentiation summary
 
 | Segment | Mainstream apps (ChatGPT, Gemini) | OpenRouter web clients | Local-LLM apps | EchoFlow |

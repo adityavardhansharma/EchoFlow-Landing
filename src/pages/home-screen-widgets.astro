@@ -1,0 +1,68 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.homeScreenWidgets;
+const faqs = [
+  { question: 'How do I put an AI widget on my Android home screen?', answer: 'Keep a block from chat so it appears in the "Made for you" library, tap its pin-as-widget button, answer the refresh prompt, then confirm Android\'s placement dialog.' },
+  { question: 'How often does a widget refresh?', answer: 'About every 15 minutes, and only while the widget is on your home screen. Android may schedule background work later than that.' },
+  { question: 'Can every block become a widget?', answer: 'No. Widgets support a subset of what blocks can do. Anything a widget cannot show is replaced by an "Open in EchoFlow" prompt that opens the full block.' },
+  { question: 'Does a widget use my API key?', answer: 'Only if you allow it to. Refreshing can run web search or page-reading queries in the background, and only the tools you allowed when pinning. Those requests go to your own providers.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Home screen"
+  heading="AI widget for your Android home screen"
+  lead="Turn a block an AI model built in chat into a glanceable widget, and keep it a tap away."
+  related={[
+    { label: 'Intelligent UI', href: '/intelligent-ui' },
+    { label: 'Web search', href: '/web-search' },
+    { label: 'Artifacts', href: '/artifacts' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    With <a href="/intelligent-ui">Intelligent UI</a> a model can build small interactive blocks in
+    a chat. EchoFlow lets you keep the ones you use and pin them as an
+    <strong>AI widget on your Android home screen</strong>: a water tracker, a countdown, a
+    currency rate or a habit streak, built by describing it in plain language.
+  </p>
+
+  <h2>How to pin one</h2>
+  <ol>
+    <li>Turn on Intelligent UI and ask a cloud model for the block you want.</li>
+    <li>Keep the block so it is saved to the "Made for you" library.</li>
+    <li>Tap the pin-as-widget button on its entry.</li>
+    <li>Choose whether it may refresh itself, then confirm Android's placement prompt.</li>
+  </ol>
+  <p>
+    If your launcher cannot place widgets from an app, EchoFlow tells you to add the
+    <strong>EchoFlow block widget</strong> from the home screen widget picker instead.
+  </p>
+
+  <h2>What refresh does</h2>
+  <p>
+    A widget is not a running chat. About every 15 minutes it catches up any timed updates the
+    block defines and re-runs the lookups you allowed when pinning, then saves the result back to
+    the kept block. Those lookups are limited to web search and page reading. If you choose
+    "Don't refresh", the widget stays as it is. Tapping a button on a widget runs simple
+    on-widget actions in place; anything else opens the block in EchoFlow.
+  </p>
+
+  <h2>What widgets can show</h2>
+  <p>
+    Widgets support text, metrics, progress, icons, images, short lists and small sparkline
+    charts, in your app colours and light or dark setting. A block using anything more elaborate
+    shows an "Open in EchoFlow" prompt. See <a href="/web-search">web search</a> for the lookups
+    that can feed a widget.
+  </p>
+
+  <div class="callout">
+    <strong>Beta, cloud only.</strong> Blocks are made by cloud models. Background lookups use your
+    own provider keys, so they can add cost. Refresh timing is approximate.
+  </div>
+
+  <FAQ items={faqs} />
+</ContentLayout>

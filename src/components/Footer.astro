@@ -1,6 +1,6 @@
 ---
 import Seal from './Seal.astro';
-import { alternativeLinks, featureLinks, guideLinks, resourceLinks } from '../lib/navigation';
+import { alternativeLinks, featureLinks, guideLinks, providerLinks, resourceLinks } from '../lib/navigation';
 /* v3 footer — the quiet index. Every deep page the navbar no longer links to
    lives here, under a hand-off line and a giant wordmark sign-off. */
 const year = new Date().getFullYear();
@@ -13,17 +13,20 @@ const year = new Date().getFullYear();
         An open-source AI workspace for Android.
         Your models, your keys, your device — and not a server of ours in sight.
       </p>
-      <a class="foot-mail muted" href="mailto:echoflow@adityavs.tech">echoflow@adityavs.tech</a>
+      <a class="foot-mail muted" href="mailto:echoflow@echolabs.codes">echoflow@echolabs.codes</a>
     </div>
     <nav class="cols" aria-label="Footer">
       <div>
         <h4>Features</h4>
-        {featureLinks.slice(0, 6).map((l) => <a href={l.href}>{l.label}</a>)}
+        {featureLinks.slice(0, 11).map((l) => <a href={l.href}>{l.label}</a>)}
       </div>
       <div>
-        <h4>More</h4>
-        {featureLinks.slice(6).map((l) => <a href={l.href}>{l.label}</a>)}
-        {resourceLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+        <h4>Tools</h4>
+        {featureLinks.slice(11).map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+      <div>
+        <h4>Providers</h4>
+        {providerLinks.map((l) => <a href={l.href}>{l.label}</a>)}
       </div>
       <div>
         <h4>Compare</h4>
@@ -32,6 +35,7 @@ const year = new Date().getFullYear();
       <div>
         <h4>Guides</h4>
         {guideLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+        {resourceLinks.map((l) => <a href={l.href}>{l.label}</a>)}
         <a href="https://github.com/adityavardhansharma/EchoFlow" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </nav>

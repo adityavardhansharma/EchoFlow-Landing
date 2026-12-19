@@ -1,0 +1,55 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.providerGroq;
+const faqs = [
+  { question: 'Is Groq free in EchoFlow?', answer: 'EchoFlow is free and open source, but Groq bills or limits API usage according to your own Groq account. You supply the key.' },
+  { question: 'Does EchoFlow list my Groq models automatically?', answer: 'Yes. With your key it can fetch the model list, leaving out speech and text-to-speech models, and you can also type a model ID by hand.' },
+  { question: 'Can I send images to Groq models?', answer: 'Only to models that look like vision models. Groq’s list does not flag vision, so EchoFlow sends images just to known vision families by model name.' },
+  { question: 'Will Groq usage appear in the Spend screen?', answer: 'Not at the moment. Spend tracking covers a specific list of providers, and Groq is not on it, so check your Groq console for usage.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Provider"
+  heading="Groq API on Android: fast open-model chat with your key"
+  lead="Add your Groq API key to EchoFlow and chat with Groq-hosted open models from your phone."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Providers', path: '/providers' }]}
+  related={[
+    { label: 'Providers & BYOK', href: '/providers' },
+    { label: 'Cerebras', href: '/providers/cerebras' },
+    { label: 'Models', href: '/models' },
+    { label: 'Web search', href: '/web-search' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    Groq serves open-weight models on its own inference hardware, which makes it a popular pick for quick replies.
+    EchoFlow works as a <strong>Groq API Android</strong> app: you bring a key, and it talks to
+    <code>api.groq.com</code> directly. It is a <strong>Groq client</strong> that lives alongside your other providers.
+  </p>
+
+  <h2>Add Groq</h2>
+  <ol>
+    <li>Create an API key in your Groq account.</li>
+    <li>In EchoFlow go to <strong>Settings → Custom</strong> and turn on <strong>Direct Cloud APIs</strong>.</li>
+    <li>Open <strong>Groq</strong>, paste your key and enable it.</li>
+    <li>Fetch the model list (or enter an ID), choose the models you want, and start a chat.</li>
+  </ol>
+
+  <h2>A <strong>Groq chat app</strong> that stays flexible</h2>
+  <p>
+    Groq models can use <a href="/web-search">web search</a> through tool calling when you have a search provider set up.
+    Chat history stays on your device and keys are stored locally, so you can <strong>use Groq with an API key</strong>
+    and still switch to <a href="/providers/cerebras">Cerebras</a>, OpenRouter or a <a href="/custom-endpoints">custom endpoint</a>
+    in the same app. Image attachments only go to models that are recognisably vision-capable.
+  </p>
+  <p>
+    Speed and availability depend on the model, your network and Groq’s load, and Groq usage does not yet appear in
+    EchoFlow’s <a href="/spend-tracking">spend tracking</a>. Not affiliated with Groq.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

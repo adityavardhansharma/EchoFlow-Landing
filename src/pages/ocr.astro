@@ -1,0 +1,62 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.ocr;
+const faqs = [
+  { question: 'Does OCR cost anything?', answer: 'Local extraction has no API cost and needs no network. Only if a file cannot be read locally, and your model can accept files or images, is it sent to your provider on that message, which uses your normal tokens.' },
+  { question: 'Does OCR work offline?', answer: 'Document parsing is local. On-device OCR uses Google\'s text recognition via Google Play Services, which downloads a model the first time, so the first scan needs a connection.' },
+  { question: 'What about phones without Google Play Services?', answer: 'On-device OCR may be unavailable there. EchoFlow then falls back to sending the file to your model provider if possible, or tells you it cannot read the file locally.' },
+  { question: 'Will tables from scans be accurate?', answer: 'Not perfectly. OCR reads text from images but loses much table structure, so check figures from scanned pages.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Documents"
+  heading="OCR app for Android: read scanned PDFs and images with AI"
+  lead="EchoOCR turns scanned and image-based files into text you can search and bring into a chat."
+  related={[
+    { label: 'Chat with documents', href: '/documents' },
+    { label: 'Data Agent', href: '/data-agent' },
+    { label: 'Models', href: '/models' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    A photographed receipt or a scanned contract has no real text inside it, so most chatbots see nothing.
+    EchoFlow includes <strong>EchoOCR</strong>, an <strong>AI OCR app</strong> layer for Android that identifies
+    the content in scanned or image-based documents so it can be read and used in a conversation. It is how
+    you can <strong>chat with a scanned PDF</strong> instead of retyping it.
+  </p>
+
+  <h2>How files are read</h2>
+  <p>
+    EchoFlow extracts content once per file, on the device, and stores the result, so later messages are cheap.
+    The design has three steps:
+  </p>
+  <ol>
+    <li><strong>Document parsing</strong> converts Word, Excel, PowerPoint, OpenDocument, EPUB, CSV and digital PDFs into Markdown, keeping tables and headings.</li>
+    <li><strong>On-device OCR</strong> handles images and <strong>scanned PDF to text</strong> conversion by rendering pages and running Google's text recognition locally.</li>
+    <li><strong>Provider fallback</strong> sends the raw file to your model only if the first two steps found nothing usable and the model accepts files.</li>
+  </ol>
+  <p>
+    The exact result depends on the file type and which step succeeded. Scanned PDFs are processed up to a page
+    cap to bound time and memory, so very long scans may be only partly read.
+  </p>
+
+  <h2>Privacy and limits</h2>
+  <p>
+    The first two steps keep the file on your phone and cost nothing. Only the fallback step leaves the device,
+    and only for files that could not be read locally. Text recognition quality varies with photo clarity,
+    handwriting and language, and OCR loses most table structure, so verify numbers. It reads
+    <strong>image to text on Android</strong> reliably for clean print, less so for messy scans.
+  </p>
+  <p>
+    Once text is extracted, ask questions, summarise or compare through the <a href="/documents">documents
+    feature</a> with whichever <a href="/models">model</a> you prefer, or run it on a
+    <a href="/local-models">local model</a> to keep the whole workflow private.
+  </p>
+
+  <FAQ items={faqs} />
+</ContentLayout>

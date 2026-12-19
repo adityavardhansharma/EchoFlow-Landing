@@ -1,0 +1,66 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import FAQ from '../../components/FAQ.astro';
+import { pages, faqJsonLd } from '../../lib/seo';
+
+const seo = pages.guideDeepResearch;
+const faqs = [
+  { question: 'How long does Deep Research take?', answer: 'Runs happen in the background and can take a few minutes, depending on the engine and how much it searches.' },
+  { question: 'What if the app is interrupted?', answer: 'Progress is visible in the app, and interrupted work can be recovered when you open EchoFlow again.' },
+  { question: 'Do I need an API key?', answer: 'Yes. You need an Exa, Parallel or Firecrawl key in Web search, or a research model added in the Deep Research settings. Fully on-device research is marked as coming soon.' },
+  { question: 'How is it different from normal web search?', answer: 'Web search adds results to a single reply. Deep Research runs a longer, multi-step investigation and returns a structured, cited report.' },
+];
+const steps = [
+  { name: 'Pick a default engine', text: 'Open Settings → Deep Research and choose the engine that runs when you start research: run directly by a provider, or run by a chat model. If nothing is available, add an Exa, Parallel or Firecrawl key in Web search, or add a research model.' },
+  { name: 'Switch it on in chat', text: 'In a chat, open the + menu and tap Deep Research. You can also switch the engine from that menu.' },
+  { name: 'Write your question and send', text: 'Describe the topic, the angle and the output you want, then send. The run continues in the background.' },
+  { name: 'Watch progress', text: 'Progress is visible in the app. The Stop control ends a run if you change your mind.' },
+  { name: 'Read the report', text: 'When it finishes you get a structured report with citations. If the app was interrupted, reopen EchoFlow to recover the run.' },
+];
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How to run Deep Research on Android with EchoFlow',
+  step: steps.map((s) => ({ '@type': 'HowToStep', name: s.name, text: s.text })),
+};
+---
+<ContentLayout
+  seo={seo}
+  kicker="Guide"
+  heading="How to run deep research on Android"
+  lead="Start a multi-step investigation in EchoFlow and get a cited report without keeping the app open."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }]}
+  related={[
+    { label: 'Deep Research', href: '/deep-research' },
+    { label: 'Web search', href: '/web-search' },
+    { label: 'Free web search guide', href: '/guides/free-web-search' },
+  ]}
+  jsonLd={[faqJsonLd(faqs), howTo]}
+>
+  <p>
+    <strong>Deep Research</strong> runs a longer, background investigation and returns a
+    <strong>structured, cited report</strong>. You choose the engine and the search provider, and
+    pay your providers directly.
+  </p>
+
+  <h2>Steps</h2>
+  <ol>
+    {steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}
+  </ol>
+
+  <h2>Chat-model options</h2>
+  <p>
+    When a chat model runs the research, you can set the search provider (Auto, Exa, Parallel or
+    Firecrawl) and limits for maximum searches and maximum sources. Auto uses the first key it finds.
+  </p>
+
+  <h2>Prompt tips</h2>
+  <ul>
+    <li>State the decision or question, not just a topic.</li>
+    <li>Name the scope: region, date range, audience.</li>
+    <li>Say what the report should contain, such as a comparison table or recommendation.</li>
+    <li>Ask for sources you can check, and verify important claims yourself.</li>
+  </ul>
+
+  <FAQ items={faqs} />
+</ContentLayout>

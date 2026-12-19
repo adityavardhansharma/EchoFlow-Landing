@@ -1,0 +1,61 @@
+---
+import ContentLayout from '../layouts/ContentLayout.astro';
+import FAQ from '../components/FAQ.astro';
+import { pages, faqJsonLd } from '../lib/seo';
+
+const seo = pages.echoFusion;
+const faqs = [
+  { question: 'What is Echo Fusion?', answer: 'A mode where several models answer the same question in parallel and a judge model compares them, surfacing where they agree, where they disagree and what they all missed.' },
+  { question: 'How many models can be in a panel?', answer: 'A panel needs 2 to 8 models. The first model judges unless you change it later.' },
+  { question: 'Does Echo Fusion work offline or with local models?', answer: 'No. It runs through OpenRouter, so you need an OpenRouter key and cloud models.' },
+  { question: 'Is it expensive?', answer: 'It can be. Every message runs the whole panel plus a judge, so cost grows with the number and size of the models. Use it for questions that deserve it.' },
+];
+---
+<ContentLayout
+  seo={seo}
+  kicker="Echo Fusion"
+  heading="Ask multiple AI models at once and get one best answer"
+  lead="Send a prompt to a panel of models and let a judge compare and combine what they say."
+  related={[
+    { label: 'Echo Adviser', href: '/echo-adviser' },
+    { label: 'Echo Agents', href: '/echo-agents' },
+    { label: 'OpenRouter', href: '/openrouter' },
+  ]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <p>
+    No single model is right every time. With Echo Fusion you can
+    <strong>ask multiple AI models at once</strong>: a panel answers the same question in
+    parallel, then a judge model compares the answers. It is a <strong>multi-model AI chat</strong>
+    approach to getting an answer you can trust a little more, and a practical way to
+    <strong>compare AI answers</strong> without opening four apps.
+  </p>
+
+  <h2>How a panel works</h2>
+  <ol>
+    <li>You build a panel from 2 to 8 models in Settings, and choose which one judges.</li>
+    <li>You turn Echo Fusion on from the chat + menu and pick the panel.</li>
+    <li>Each model answers independently.</li>
+    <li>The judge writes the final answer, noting agreement, disagreement and gaps.</li>
+  </ol>
+  <p>
+    This is a <strong>mixture of models</strong> style of answer. Mixing models of different
+    strengths tends to be most useful for research, comparisons and high-stakes questions.
+  </p>
+
+  <h2>Setup</h2>
+  <p>
+    Echo Fusion lives under Settings → Echo Labs, where you switch the mode on so it shows in the
+    chat + menu. It needs an OpenRouter key (see <a href="/openrouter">OpenRouter</a>) because the
+    panel runs on OpenRouter, and it does not work with a custom endpoint selected.
+  </p>
+
+  <div class="callout">
+    <strong>Cost-heavy and experimental.</strong> It is an Echo Labs feature. Every message runs the
+    whole panel plus a judge, billed to your own OpenRouter account at each model's rate. For
+    everyday questions a single model from <a href="/models">your model list</a> is cheaper. For
+    one stronger model that steps in only when needed, see <a href="/echo-adviser">Echo Adviser</a>.
+  </div>
+
+  <FAQ items={faqs} />
+</ContentLayout>
